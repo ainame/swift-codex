@@ -64,7 +64,7 @@ struct TypedRequestTests {
         let client = CodexRPCClient(config: stub.makeConfig())
         _ = try await client.initialize()
         let sampleParams = ThreadSampleParams(
-            disableMcp: false, effort: .medium, expectedTurnId: "turn", prompt: "sample",
+            disableMcp: false, effort: .medium, expectedTurnId: "turn", model: "sample-model", prompt: "sample",
             responsesapiClientMetadata: ["key": "value"], threadId: "thread",
             threadSource: .init(rawValue: "cli"), turnTrigger: "trigger", additionalFields: ["future": true]
         )
@@ -96,6 +96,7 @@ struct TypedRequestTests {
             try #require(messages.first { $0["method"] == .string(method) })
         }
         #expect(try sent("thread/sample")["params"] == sampleParams.rawJSON)
+        #expect(try sent("thread/sample")["params"]?.objectValue?["model"] == "sample-model")
         #expect(try sent("thread/sample")["id"] == "sample-cancel-id")
         #expect(try sent("thread/sample/cancel")["params"] == ["requestId": "sample-cancel-id"])
         #expect(try sent("thread/memory/read")["params"] == ["threadId": "thread"])

@@ -9,6 +9,7 @@ public struct ThreadSampleParams: ObjectModel {
     public var effort: ReasoningEffort?
     public var expectedTurnId: String
     public var interruptOnCancel: Bool?
+    public var model: String?
     public var prompt: String
     public var responsesapiClientMetadata: [String: String]?
     public var threadId: String
@@ -22,6 +23,7 @@ public struct ThreadSampleParams: ObjectModel {
         effort: ReasoningEffort? = nil,
         expectedTurnId: String,
         interruptOnCancel: Bool? = nil,
+        model: String? = nil,
         prompt: String,
         responsesapiClientMetadata: [String: String]? = nil,
         threadId: String,
@@ -34,6 +36,7 @@ public struct ThreadSampleParams: ObjectModel {
         self.effort = effort
         self.expectedTurnId = expectedTurnId
         self.interruptOnCancel = interruptOnCancel
+        self.model = model
         self.prompt = prompt
         self.responsesapiClientMetadata = responsesapiClientMetadata
         self.threadId = threadId
@@ -54,6 +57,7 @@ public struct ThreadSampleParams: ObjectModel {
         self.effort = payload.effort
         self.expectedTurnId = payload.expectedTurnId
         self.interruptOnCancel = payload.interruptOnCancel
+        self.model = payload.model
         self.prompt = payload.prompt
         self.responsesapiClientMetadata = payload.responsesapiClientMetadata
         self.threadId = payload.threadId
@@ -73,6 +77,7 @@ public struct ThreadSampleParams: ObjectModel {
             effort: effort,
             expectedTurnId: expectedTurnId,
             interruptOnCancel: interruptOnCancel,
+            model: model,
             prompt: prompt,
             responsesapiClientMetadata: responsesapiClientMetadata,
             threadId: threadId,
@@ -81,7 +86,7 @@ public struct ThreadSampleParams: ObjectModel {
         )
     }
 
-    private static let knownKeys: Set<String> = ["allowInProgressTurn", "disableMcp", "effort", "expectedTurnId", "interruptOnCancel", "prompt", "responsesapiClientMetadata", "threadId", "threadSource", "turnTrigger"]
+    private static let knownKeys: Set<String> = ["allowInProgressTurn", "disableMcp", "effort", "expectedTurnId", "interruptOnCancel", "model", "prompt", "responsesapiClientMetadata", "threadId", "threadSource", "turnTrigger"]
 
     private struct Payload: Codable, Hashable, Sendable {
         var allowInProgressTurn: Bool?
@@ -89,6 +94,7 @@ public struct ThreadSampleParams: ObjectModel {
         var effort: ReasoningEffort?
         var expectedTurnId: String
         var interruptOnCancel: Bool?
+        var model: String?
         var prompt: String
         var responsesapiClientMetadata: [String: String]?
         var threadId: String
@@ -101,6 +107,7 @@ public struct ThreadSampleParams: ObjectModel {
             case effort
             case expectedTurnId
             case interruptOnCancel
+            case model
             case prompt
             case responsesapiClientMetadata
             case threadId

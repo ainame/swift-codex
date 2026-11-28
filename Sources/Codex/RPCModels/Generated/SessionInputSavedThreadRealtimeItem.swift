@@ -3,14 +3,15 @@
 
 import Foundation
 
-public struct SessionEndInputSavedThreadRealtimeItem2: ObjectModel {
+public struct SessionInputSavedThreadRealtimeItem: ObjectModel {
     public var id: String
     public var observedAtMs: Int?
     public var realtimeSessionId: String
     public var input: String
     public var inputItemId: String
+    public var reason: ThreadRealtimeSessionInputReason
     public var sourceEventIds: [String]
-    public var type: SessionEndInputSavedThreadRealtimeItemType2
+    public var type: SessionInputSavedThreadRealtimeItemType
     public var additionalFields: JSONObject
 
     public init(
@@ -19,8 +20,9 @@ public struct SessionEndInputSavedThreadRealtimeItem2: ObjectModel {
         realtimeSessionId: String,
         input: String,
         inputItemId: String,
+        reason: ThreadRealtimeSessionInputReason,
         sourceEventIds: [String],
-        type: SessionEndInputSavedThreadRealtimeItemType2,
+        type: SessionInputSavedThreadRealtimeItemType,
         additionalFields: JSONObject = [:]
     ) {
         self.id = id
@@ -28,30 +30,32 @@ public struct SessionEndInputSavedThreadRealtimeItem2: ObjectModel {
         self.realtimeSessionId = realtimeSessionId
         self.input = input
         self.inputItemId = inputItemId
+        self.reason = reason
         self.sourceEventIds = sourceEventIds
         self.type = type
         self.additionalFields = additionalFields
     }
 
     public var rawJSON: JSONValue {
-        .object(mergedJSONObject(payload, additionalFields: additionalFields, context: "SessionEndInputSavedThreadRealtimeItem2"))
+        .object(mergedJSONObject(payload, additionalFields: additionalFields, context: "SessionInputSavedThreadRealtimeItem"))
     }
 
     public init(from decoder: any Decoder) throws {
-        let object = try decodeJSONObject(from: decoder, context: "SessionEndInputSavedThreadRealtimeItem2")
+        let object = try decodeJSONObject(from: decoder, context: "SessionInputSavedThreadRealtimeItem")
         let payload = try decodeJSONValue(Payload.self, from: .object(object))
         self.id = payload.id
         self.observedAtMs = payload.observedAtMs
         self.realtimeSessionId = payload.realtimeSessionId
         self.input = payload.input
         self.inputItemId = payload.inputItemId
+        self.reason = payload.reason
         self.sourceEventIds = payload.sourceEventIds
         self.type = payload.type
         self.additionalFields = object.filter { !Self.knownKeys.contains($0.key) }
     }
 
     public func encode(to encoder: any Encoder) throws {
-        try encodeJSONObject(payload, additionalFields: additionalFields, context: "SessionEndInputSavedThreadRealtimeItem2", to: encoder)
+        try encodeJSONObject(payload, additionalFields: additionalFields, context: "SessionInputSavedThreadRealtimeItem", to: encoder)
     }
 
     private var payload: Payload {
@@ -61,12 +65,13 @@ public struct SessionEndInputSavedThreadRealtimeItem2: ObjectModel {
             realtimeSessionId: realtimeSessionId,
             input: input,
             inputItemId: inputItemId,
+            reason: reason,
             sourceEventIds: sourceEventIds,
             type: type
         )
     }
 
-    private static let knownKeys: Set<String> = ["id", "observedAtMs", "realtimeSessionId", "input", "input_item_id", "source_event_ids", "type"]
+    private static let knownKeys: Set<String> = ["id", "observedAtMs", "realtimeSessionId", "input", "input_item_id", "reason", "source_event_ids", "type"]
 
     private struct Payload: Codable, Hashable, Sendable {
         var id: String
@@ -74,8 +79,9 @@ public struct SessionEndInputSavedThreadRealtimeItem2: ObjectModel {
         var realtimeSessionId: String
         var input: String
         var inputItemId: String
+        var reason: ThreadRealtimeSessionInputReason
         var sourceEventIds: [String]
-        var type: SessionEndInputSavedThreadRealtimeItemType2
+        var type: SessionInputSavedThreadRealtimeItemType
 
         enum CodingKeys: String, CodingKey {
             case id
@@ -83,6 +89,7 @@ public struct SessionEndInputSavedThreadRealtimeItem2: ObjectModel {
             case realtimeSessionId
             case input
             case inputItemId = "input_item_id"
+            case reason
             case sourceEventIds = "source_event_ids"
             case type
         }

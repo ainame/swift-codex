@@ -11,7 +11,7 @@ public enum ThreadRealtimeItem: RawJSONRepresentable {
     case bemItemPromoted(BemItemPromotedThreadRealtimeItem)
     case realtimeSessionClosed(RealtimeSessionClosedThreadRealtimeItem)
     case turnInputAccepted(TurnInputAcceptedThreadRealtimeItem)
-    case sessionEndInputSaved(SessionEndInputSavedThreadRealtimeItem)
+    case sessionInputSaved(SessionInputSavedThreadRealtimeItem)
     case unknown(JSONValue)
 
     public init(from decoder: any Decoder) throws {
@@ -55,9 +55,9 @@ public enum ThreadRealtimeItem: RawJSONRepresentable {
                     self = .turnInputAccepted(value)
                     return
                 }
-            case "sessionEndInputSaved":
-                if let value = try? decodeJSONValue(SessionEndInputSavedThreadRealtimeItem.self, from: raw) {
-                    self = .sessionEndInputSaved(value)
+            case "sessionInputSaved":
+                if let value = try? decodeJSONValue(SessionInputSavedThreadRealtimeItem.self, from: raw) {
+                    self = .sessionInputSaved(value)
                     return
                 }
             default:
@@ -70,7 +70,7 @@ public enum ThreadRealtimeItem: RawJSONRepresentable {
         if let value = try? decodeJSONValue(BemItemPromotedThreadRealtimeItem.self, from: raw) { self = .bemItemPromoted(value); return }
         if let value = try? decodeJSONValue(RealtimeSessionClosedThreadRealtimeItem.self, from: raw) { self = .realtimeSessionClosed(value); return }
         if let value = try? decodeJSONValue(TurnInputAcceptedThreadRealtimeItem.self, from: raw) { self = .turnInputAccepted(value); return }
-        if let value = try? decodeJSONValue(SessionEndInputSavedThreadRealtimeItem.self, from: raw) { self = .sessionEndInputSaved(value); return }
+        if let value = try? decodeJSONValue(SessionInputSavedThreadRealtimeItem.self, from: raw) { self = .sessionInputSaved(value); return }
         self = .unknown(raw)
     }
 
@@ -83,7 +83,7 @@ public enum ThreadRealtimeItem: RawJSONRepresentable {
         case .bemItemPromoted(let value): try value.encode(to: encoder)
         case .realtimeSessionClosed(let value): try value.encode(to: encoder)
         case .turnInputAccepted(let value): try value.encode(to: encoder)
-        case .sessionEndInputSaved(let value): try value.encode(to: encoder)
+        case .sessionInputSaved(let value): try value.encode(to: encoder)
         case .unknown(let value):
             try value.encode(to: encoder)
         }
@@ -98,7 +98,7 @@ public enum ThreadRealtimeItem: RawJSONRepresentable {
         case .bemItemPromoted(let value): return losslessEncodeJSONValue(value, context: "ThreadRealtimeItem.bemItemPromoted")
         case .realtimeSessionClosed(let value): return losslessEncodeJSONValue(value, context: "ThreadRealtimeItem.realtimeSessionClosed")
         case .turnInputAccepted(let value): return losslessEncodeJSONValue(value, context: "ThreadRealtimeItem.turnInputAccepted")
-        case .sessionEndInputSaved(let value): return losslessEncodeJSONValue(value, context: "ThreadRealtimeItem.sessionEndInputSaved")
+        case .sessionInputSaved(let value): return losslessEncodeJSONValue(value, context: "ThreadRealtimeItem.sessionInputSaved")
         case .unknown(let value):
             return value
         }
