@@ -66,7 +66,7 @@ public struct BemItemPromotedThreadRealtimeItem2: ObjectModel {
         )
     }
 
-    private static let knownKeys: Set<String> = ["id", "observedAtMs", "realtimeSessionId", "item_id", "presentation", "turn_id", "type"]
+    private static let knownKeys: Set<String> = ["id", "observedAtMs", "realtimeSessionId", "itemId", "presentation", "turnId", "type"]
 
     private struct Payload: Codable, Hashable, Sendable {
         var id: String
@@ -81,9 +81,9 @@ public struct BemItemPromotedThreadRealtimeItem2: ObjectModel {
             case id
             case observedAtMs
             case realtimeSessionId
-            case itemId = "item_id"
+            case itemId
             case presentation
-            case turnId = "turn_id"
+            case turnId
             case type
         }
     }

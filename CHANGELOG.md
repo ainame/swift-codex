@@ -16,7 +16,7 @@ The format is based on Keep a Changelog and this project uses tags without a `v`
 ### Changed
 
 - Sync focused raw app-server schema coverage to `rust-v0.172.0` at `3d86e43b075adeba2193ec5c22ac92f55afd82e6`.
-- **Migration:** Replace the experimental realtime `sessionEndInputSaved` case and payload types with `sessionInputSaved` and its required `reason`. Older payloads decode as unknown JSON.
+- **Migration:** Replace the experimental realtime `sessionEndInputSaved` case and payload types with `sessionInputSaved` and its required `reason`. Older saved-input payloads decode as unknown JSON. Realtime item fields follow the server’s camelCase wire format.
 
 ## [0.171.0] - 2026-11-21
 

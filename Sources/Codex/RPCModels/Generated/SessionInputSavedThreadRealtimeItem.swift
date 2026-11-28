@@ -71,7 +71,7 @@ public struct SessionInputSavedThreadRealtimeItem: ObjectModel {
         )
     }
 
-    private static let knownKeys: Set<String> = ["id", "observedAtMs", "realtimeSessionId", "input", "input_item_id", "reason", "source_event_ids", "type"]
+    private static let knownKeys: Set<String> = ["id", "observedAtMs", "realtimeSessionId", "input", "inputItemId", "reason", "sourceEventIds", "type"]
 
     private struct Payload: Codable, Hashable, Sendable {
         var id: String
@@ -88,9 +88,9 @@ public struct SessionInputSavedThreadRealtimeItem: ObjectModel {
             case observedAtMs
             case realtimeSessionId
             case input
-            case inputItemId = "input_item_id"
+            case inputItemId
             case reason
-            case sourceEventIds = "source_event_ids"
+            case sourceEventIds
             case type
         }
     }

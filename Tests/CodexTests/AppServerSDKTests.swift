@@ -323,6 +323,31 @@ struct AppServerSDKTests {
     }
 
     @Test
+    func realtimeSavedInputDecodesWithReasonAndPreservesLegacyPayload() throws {
+        var payload: JSONObject = [
+            "id": "item",
+            "realtimeSessionId": "session",
+            "type": "sessionEndInputSaved",
+            "sourceEventIds": ["event"],
+            "inputItemId": "input-item",
+            "input": "text",
+        ]
+        let legacy = try decodeJSONValue(ThreadRealtimeItem.self, from: .object(payload))
+        #expect(legacy == .unknown(.object(payload)))
+        #expect(legacy.rawJSON == .object(payload))
+
+        payload["type"] = "sessionInputSaved"
+        payload["reason"] = "chunk"
+        let current = try decodeJSONValue(ThreadRealtimeItem.self, from: .object(payload))
+        guard case .sessionInputSaved(let saved) = current else {
+            Issue.record("Expected a typed saved input")
+            return
+        }
+        #expect(saved.reason == .chunk)
+        #expect(current.rawJSON == .object(payload))
+    }
+
+    @Test
     func generatedModelsDecodeRust0137Additions() throws {
         var thread = makeThread(id: "child")
         thread.parentThreadId = "parent"

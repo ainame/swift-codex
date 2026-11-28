@@ -81,7 +81,7 @@ public struct TurnInputAcceptedThreadRealtimeItem: ObjectModel {
         )
     }
 
-    private static let knownKeys: Set<String> = ["id", "observedAtMs", "realtimeSessionId", "handoff_id", "input", "input_item_id", "mode", "source_event_ids", "turn_id", "type"]
+    private static let knownKeys: Set<String> = ["id", "observedAtMs", "realtimeSessionId", "handoffId", "input", "inputItemId", "mode", "sourceEventIds", "turnId", "type"]
 
     private struct Payload: Codable, Hashable, Sendable {
         var id: String
@@ -99,12 +99,12 @@ public struct TurnInputAcceptedThreadRealtimeItem: ObjectModel {
             case id
             case observedAtMs
             case realtimeSessionId
-            case handoffId = "handoff_id"
+            case handoffId
             case input
-            case inputItemId = "input_item_id"
+            case inputItemId
             case mode
-            case sourceEventIds = "source_event_ids"
-            case turnId = "turn_id"
+            case sourceEventIds
+            case turnId
             case type
         }
     }

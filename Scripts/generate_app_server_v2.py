@@ -674,9 +674,9 @@ def render_union(name: str, schema: dict, registry: Registry) -> str:
                 f"        if let value = try? decodeJSONValue({type_name}.self, from: raw) {{ self = .{case_name}(value); return }}"
             )
 
-    if name in {"McpServerElicitationRequestParams", "CommandAction"}:
-        # Approval action types and elicitation modes select distinct UI flows.
-        # Never reinterpret an unsupported tag via open enum fallbacks.
+    if name in {"McpServerElicitationRequestParams", "CommandAction", "ThreadRealtimeItem"}:
+        # These wire tags select distinct payloads. Never reinterpret an
+        # unsupported or invalid tagged payload via open enum fallbacks.
         decode_attempts = []
 
     string_cases = "\n".join(f"    case {union_string_case(value)}" for value in string_literals)
@@ -994,6 +994,13 @@ def main() -> None:
         "loginId": browser_login["properties"]["login_id"],
     }
     browser_login["required"] = ["authUrl", "loginId"]
+    # The flattened realtime content uses serde(rename_all_fields = "camelCase").
+    # The JSON export retains Rust field names inside the tagged variants.
+    for variant in definitions["ThreadRealtimeItem"]["oneOf"]:
+        variant["properties"] = {
+            lower_camel(key): value for key, value in variant["properties"].items()
+        }
+        variant["required"] = [lower_camel(key) for key in variant["required"]]
     definitions.update(MANUAL_DEFINITIONS)
     REGISTRY = Registry(normalize_object_unions(definitions))
 

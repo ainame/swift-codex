@@ -64,13 +64,6 @@ public enum ThreadRealtimeItem: RawJSONRepresentable {
                 break
             }
         }
-        if let value = try? decodeJSONValue(RealtimeSessionStartedThreadRealtimeItem.self, from: raw) { self = .realtimeSessionStarted(value); return }
-        if let value = try? decodeJSONValue(FrameThreadRealtimeItem.self, from: raw) { self = .frame(value); return }
-        if let value = try? decodeJSONValue(TranscriptSegmentThreadRealtimeItem.self, from: raw) { self = .transcriptSegment(value); return }
-        if let value = try? decodeJSONValue(BemItemPromotedThreadRealtimeItem.self, from: raw) { self = .bemItemPromoted(value); return }
-        if let value = try? decodeJSONValue(RealtimeSessionClosedThreadRealtimeItem.self, from: raw) { self = .realtimeSessionClosed(value); return }
-        if let value = try? decodeJSONValue(TurnInputAcceptedThreadRealtimeItem.self, from: raw) { self = .turnInputAccepted(value); return }
-        if let value = try? decodeJSONValue(SessionInputSavedThreadRealtimeItem.self, from: raw) { self = .sessionInputSaved(value); return }
         self = .unknown(raw)
     }
 
