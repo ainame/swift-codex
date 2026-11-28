@@ -57,6 +57,8 @@ public struct ThreadOptions: Sendable, Hashable, Codable {
 public struct ThreadListOptions: Sendable, Hashable, Codable {
     public var archived: Bool?
     public var cursor: String?
+    /// Show local history visible to the current ChatGPT account. The server defaults to false.
+    public var currentAccountOnly: Bool?
     public var cwd: ThreadListCwdFilter?
     /// Restrict to up to 100 IDs before pagination; empty matches nothing. Repeat on each page.
     public var includedThreadIDs: [String]?
@@ -73,6 +75,7 @@ public struct ThreadListOptions: Sendable, Hashable, Codable {
     public init(
         archived: Bool? = nil,
         cursor: String? = nil,
+        currentAccountOnly: Bool? = nil,
         cwd: ThreadListCwdFilter? = nil,
         excludedThreadIDs: [String]? = nil,
         includedThreadIDs: [String]? = nil,
@@ -86,6 +89,7 @@ public struct ThreadListOptions: Sendable, Hashable, Codable {
     ) {
         self.archived = archived
         self.cursor = cursor
+        self.currentAccountOnly = currentAccountOnly
         self.cwd = cwd
         self.excludedThreadIDs = excludedThreadIDs
         self.includedThreadIDs = includedThreadIDs

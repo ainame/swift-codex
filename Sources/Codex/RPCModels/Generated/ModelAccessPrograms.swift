@@ -5,13 +5,16 @@ import Foundation
 
 public struct ModelAccessPrograms: ObjectModel {
     public var cyber: [CyberAccessProgram]
+    public var daybreakAvailability: DaybreakAvailability?
     public var additionalFields: JSONObject
 
     public init(
         cyber: [CyberAccessProgram],
+        daybreakAvailability: DaybreakAvailability? = nil,
         additionalFields: JSONObject = [:]
     ) {
         self.cyber = cyber
+        self.daybreakAvailability = daybreakAvailability
         self.additionalFields = additionalFields
     }
 
@@ -23,6 +26,7 @@ public struct ModelAccessPrograms: ObjectModel {
         let object = try decodeJSONObject(from: decoder, context: "ModelAccessPrograms")
         let payload = try decodeJSONValue(Payload.self, from: .object(object))
         self.cyber = payload.cyber
+        self.daybreakAvailability = payload.daybreakAvailability
         self.additionalFields = object.filter { !Self.knownKeys.contains($0.key) }
     }
 
@@ -32,17 +36,20 @@ public struct ModelAccessPrograms: ObjectModel {
 
     private var payload: Payload {
         Payload(
-            cyber: cyber
+            cyber: cyber,
+            daybreakAvailability: daybreakAvailability
         )
     }
 
-    private static let knownKeys: Set<String> = ["cyber"]
+    private static let knownKeys: Set<String> = ["cyber", "daybreakAvailability"]
 
     private struct Payload: Codable, Hashable, Sendable {
         var cyber: [CyberAccessProgram]
+        var daybreakAvailability: DaybreakAvailability?
 
         enum CodingKeys: String, CodingKey {
             case cyber
+            case daybreakAvailability
         }
     }
 }

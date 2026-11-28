@@ -8,6 +8,16 @@ The format is based on Keep a Changelog and this project uses tags without a `v`
 
 ## [Unreleased]
 
+### Added
+
+- `ThreadListOptions.currentAccountOnly` on raw and high-level listing.
+- Typed spend-limit errors, model availability metadata and an optional model override for low-level thread sampling.
+
+### Changed
+
+- Sync focused raw app-server schema coverage to `rust-v0.172.0` at `3d86e43b075adeba2193ec5c22ac92f55afd82e6`.
+- **Migration:** Replace the experimental realtime `sessionEndInputSaved` case and payload types with `sessionInputSaved` and its required `reason`. Older saved-input payloads decode as unknown JSON. Realtime item fields follow the server’s camelCase wire format.
+
 ## [0.171.0] - 2026-11-21
 
 ### Added

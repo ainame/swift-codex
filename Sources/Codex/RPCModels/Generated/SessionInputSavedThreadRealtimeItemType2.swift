@@ -3,14 +3,14 @@
 
 import Foundation
 
-public enum SessionEndInputSavedThreadRealtimeItemType2: RawJSONRepresentable {
-    case sessionEndInputSaved
+public enum SessionInputSavedThreadRealtimeItemType2: RawJSONRepresentable {
+    case sessionInputSaved
     case unrecognized(String)
 
     public init(from decoder: any Decoder) throws {
         let value = try String(from: decoder)
         switch value {
-        case "sessionEndInputSaved": self = .sessionEndInputSaved
+        case "sessionInputSaved": self = .sessionInputSaved
         default:
             self = .unrecognized(value)
         }
@@ -22,7 +22,7 @@ public enum SessionEndInputSavedThreadRealtimeItemType2: RawJSONRepresentable {
 
     public var rawValue: String {
         switch self {
-        case .sessionEndInputSaved: return "sessionEndInputSaved"
+        case .sessionInputSaved: return "sessionInputSaved"
         case .unrecognized(let value):
             return value
         }

@@ -6,24 +6,25 @@ This repository ports the OpenAI Codex SDK work in [`openai/codex`](https://gith
 
 - Upstream repository: `openai/codex`
 - Vendored upstream checkout: `vendor/openai-codex`
-- Reviewed upstream release: [`rust-v0.171.0`](https://github.com/openai/codex/releases/tag/rust-v0.171.0)
-- Vendored upstream commit: `ccf9be8cc458bd6b8336fe84d68d8893f2691a5e`
-- Reviewed JSON-RPC basis commit SHA: `ccf9be8cc458bd6b8336fe84d68d8893f2691a5e`
-- Reviewed JSON-RPC basis commit URL: `https://github.com/openai/codex/commit/ccf9be8cc458bd6b8336fe84d68d8893f2691a5e`
-- Last reviewed date: `2026-11-21`
+- Reviewed upstream release: [`rust-v0.172.0`](https://github.com/openai/codex/releases/tag/rust-v0.172.0)
+- Vendored upstream commit: `3d86e43b075adeba2193ec5c22ac92f55afd82e6`
+- Reviewed JSON-RPC basis commit SHA: `3d86e43b075adeba2193ec5c22ac92f55afd82e6`
+- Reviewed JSON-RPC basis commit URL: `https://github.com/openai/codex/commit/3d86e43b075adeba2193ec5c22ac92f55afd82e6`
+- Last reviewed date: `2026-11-28`
 
 The vendored submodule commit above identifies which upstream checkout is bundled in this repository. The current Swift runtime transport now follows the vendored Python `openai_codex` client and v2 app-server protocol, not the older `exec` transport.
 
-## Coverage Audit (2026-11-21)
+## Coverage Audit (2026-11-28)
 
-Basis: `rust-v0.171.0` at `ccf9be8cc458bd6b8336fe84d68d8893f2691a5e`,
-verified against GitHub's latest stable release on 2026-11-21.
-Parity target remains focused raw app-server schema parity.
-Handwritten Python SDK files are unchanged between the release bases. Reviewed
-Rust common wire declarations, v2 thread/item/account/MCP/realtime declarations,
-stable schemas, standalone experimental exports and notification registry.
-The release branches are not a simple ancestor chain; the exact target release
-was used rather than assuming all prior tag commits are ancestors.
+Basis: `rust-v0.172.0` at `3d86e43b075adeba2193ec5c22ac92f55afd82e6`,
+verified against GitHub's latest stable release on 2026-11-28.
+Parity target remains focused raw app-server schema parity. The release tags
+diverge from `1b84166252b6ecfd36be9e12c29ac01454a30d7e`. The previous release
+has no unique Python SDK or app-server protocol changes since that common base.
+
+Reviewed the generated Python v2 types, notification registry, Python RPC
+fixtures, Rust common and v2 declarations, and stable and standalone JSON
+exports. The handwritten Python client and notification registry are unchanged.
 
 Generate the complete inventory with `python3 Scripts/audit_app_server_surface.py`.
 It currently enumerates 192 client methods and 10 server methods from stable JSON
@@ -33,10 +34,12 @@ unresolved gaps forward, even when upstream has not changed them.
 
 | Reviewed feature | Status and evidence |
 | --- | --- |
+| 0.172.0 sync | Implemented `ThreadListOptions.currentAccountOnly` on raw and high-level listing. Nil omits the filter and explicit booleans are forwarded. The server applies it to local history and leaves API-key sessions unfiltered. Refreshed spend-limit errors, model availability metadata, saved realtime inputs, and the optional model override on the existing low-level experimental sample RPC. The generator follows Rust Serde camelCase for realtime content fields and preserves unknown tags as raw JSON. |
+| Focused gap choice (0.172.0) | Account-scoped thread listing: impact 7/10, effort 2/10, implemented with wire fixtures. Search streaming cancellation: 6/10, 7/10, deferred pending lifecycle and cancellation fixtures. The matching search filter remains available through raw RPC. Other changes to experimental thread metadata, Bedrock provider selection and permission profile settings remain outside typed convenience APIs. |
 | 0.171.0 sync | Implemented `includedThreadIDs` through raw/high-level thread listing; nil is omitted and empty arrays match nothing. Regenerated account update reasons, MCP display metadata, user-verification fields, realtime history/transcripts and typed search partial notifications. Search orchestration/cancellation wrappers remain deferred. |
 | Legacy current time handler | Upstream removed `currentTime/read`; Swift retains the public handler and models for older servers. Generator fallback schemas are exact copies from the 0.169.0 experimental export, under `Scripts/LegacySchemas`. |
 | Focused gap choice | Inclusion filtering: impact 7/10, effort 2/10; selected and tested on both listing paths. Search streaming cancellation: impact 6/10, effort 7/10; deferred pending request-ID/lifecycle design. Existing runtime lifecycle gaps and broader provider/config wrappers remain deferred as below. |
-| Additional list/start gaps | Deferred: `currentAccountOnly`, `originators`, tri-state `sectionId`, `threadSource` and experimental start controls; require separate public API/serialization fixtures. |
+| Additional list/start gaps | Deferred: `originators`, tri-state `sectionId`, `threadSource` and experimental start controls; require separate public API/serialization fixtures. |
 | Image generation results | Implemented typed `fileId` and inline `result` variants through existing item notifications and turn history, preserving input images, generation IDs and unknown fields. File references take precedence when both formats are present. |
 | Item lifecycle timestamps | Implemented optional `startedAtMs`/`completedAtMs`, including nested image-result branches; generator propagates shared constraints recursively. |
 | Usage, process and hook models | Implemented native usage cost, process output-drain status, new plan/error/hook enum cases, and legacy hook source paths. These models do not add process or hook management convenience APIs. |
