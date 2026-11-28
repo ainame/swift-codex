@@ -751,6 +751,9 @@ public actor CodexRPCClient {
         if let cursor = options.cursor {
             params["cursor"] = .string(cursor)
         }
+        if let currentAccountOnly = options.currentAccountOnly {
+            params["currentAccountOnly"] = .bool(currentAccountOnly)
+        }
         if let cwd = options.cwd {
             params["cwd"] = try encodeJSONValue(cwd)
         }
