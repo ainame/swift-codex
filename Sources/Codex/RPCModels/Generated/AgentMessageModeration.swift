@@ -6,15 +6,18 @@ import Foundation
 public struct AgentMessageModeration: ObjectModel {
     public var display: AgentMessageDisplay?
     public var moderated: Bool
+    public var promptWellbeingResults: [PromptWellbeingResult]?
     public var additionalFields: JSONObject
 
     public init(
         display: AgentMessageDisplay? = nil,
         moderated: Bool,
+        promptWellbeingResults: [PromptWellbeingResult]? = nil,
         additionalFields: JSONObject = [:]
     ) {
         self.display = display
         self.moderated = moderated
+        self.promptWellbeingResults = promptWellbeingResults
         self.additionalFields = additionalFields
     }
 
@@ -27,6 +30,7 @@ public struct AgentMessageModeration: ObjectModel {
         let payload = try decodeJSONValue(Payload.self, from: .object(object))
         self.display = payload.display
         self.moderated = payload.moderated
+        self.promptWellbeingResults = payload.promptWellbeingResults
         self.additionalFields = object.filter { !Self.knownKeys.contains($0.key) }
     }
 
@@ -37,19 +41,22 @@ public struct AgentMessageModeration: ObjectModel {
     private var payload: Payload {
         Payload(
             display: display,
-            moderated: moderated
+            moderated: moderated,
+            promptWellbeingResults: promptWellbeingResults
         )
     }
 
-    private static let knownKeys: Set<String> = ["display", "moderated"]
+    private static let knownKeys: Set<String> = ["display", "moderated", "promptWellbeingResults"]
 
     private struct Payload: Codable, Hashable, Sendable {
         var display: AgentMessageDisplay?
         var moderated: Bool
+        var promptWellbeingResults: [PromptWellbeingResult]?
 
         enum CodingKeys: String, CodingKey {
             case display
             case moderated
+            case promptWellbeingResults
         }
     }
 }
