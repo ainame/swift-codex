@@ -6,34 +6,39 @@ This repository ports the OpenAI Codex SDK work in [`openai/codex`](https://gith
 
 - Upstream repository: `openai/codex`
 - Vendored upstream checkout: `vendor/openai-codex`
-- Reviewed upstream release: [`rust-v0.172.0`](https://github.com/openai/codex/releases/tag/rust-v0.172.0)
-- Vendored upstream commit: `3d86e43b075adeba2193ec5c22ac92f55afd82e6`
-- Reviewed JSON-RPC basis commit SHA: `3d86e43b075adeba2193ec5c22ac92f55afd82e6`
-- Reviewed JSON-RPC basis commit URL: `https://github.com/openai/codex/commit/3d86e43b075adeba2193ec5c22ac92f55afd82e6`
-- Last reviewed date: `2026-11-28`
+- Reviewed upstream release: [`rust-v0.174.0`](https://github.com/openai/codex/releases/tag/rust-v0.174.0)
+- Vendored upstream commit: `2d42293d1d32079068f1e4ed8aa70fdbf146ec01`
+- Reviewed JSON-RPC basis commit SHA: `2d42293d1d32079068f1e4ed8aa70fdbf146ec01`
+- Reviewed JSON-RPC basis commit URL: `https://github.com/openai/codex/commit/2d42293d1d32079068f1e4ed8aa70fdbf146ec01`
+- Last reviewed date: `2026-12-05`
 
 The vendored submodule commit above identifies which upstream checkout is bundled in this repository. The current Swift runtime transport now follows the vendored Python `openai_codex` client and v2 app-server protocol, not the older `exec` transport.
 
-## Coverage Audit (2026-11-28)
+## Coverage Audit (2026-12-05)
 
-Basis: `rust-v0.172.0` at `3d86e43b075adeba2193ec5c22ac92f55afd82e6`,
-verified against GitHub's latest stable release on 2026-11-28.
+Basis: `rust-v0.174.0` at `2d42293d1d32079068f1e4ed8aa70fdbf146ec01`,
+verified against GitHub's latest stable release on 2026-12-05.
 Parity target remains focused raw app-server schema parity. The release tags
-diverge from `1b84166252b6ecfd36be9e12c29ac01454a30d7e`. The previous release
-has no unique Python SDK or app-server protocol changes since that common base.
+diverge from `39c29c3bb620f91e84a3bb266bb496dfb697c101`. The prior tag carried
+experimental Daybreak propagation fields outside Swift’s typed surface. The new
+release includes those fields as well.
 
 Reviewed the generated Python v2 types, notification registry, Python RPC
-fixtures, Rust common and v2 declarations, and stable and standalone JSON
-exports. The handwritten Python client and notification registry are unchanged.
+fixtures, Rust common and v2 declarations, stable and standalone JSON exports,
+and the TypeScript thread options delta. The handwritten Python client and
+notification registry are unchanged.
 
 Generate the complete inventory with `python3 Scripts/audit_app_server_surface.py`.
-It currently enumerates 192 client methods and 10 server methods from stable JSON
+It currently enumerates 194 client methods and 10 server methods from stable JSON
 exports plus Rust wire declarations. Source matches indicate candidates for review,
 not implemented feature counts. Check the inventory on each sync and carry these
 unresolved gaps forward, even when upstream has not changed them.
 
 | Reviewed feature | Status and evidence |
 | --- | --- |
+| 0.174.0 dynamic tool replies | Implemented advertised structured JSON and error replies through the existing typed server-request handlers. Existing content-item replies still work with older servers. The Swift reply model enforces one output key and requires `success: false` for errors, matching Rust deserialization. |
+| 0.174.0 generated models | Added image generation metadata, MCP startup duration and prompt wellbeing results. Existing notification and history APIs carry the new fields. |
+| Focused gap choice (0.174.0) | Dynamic tool reply compatibility and structured output: impact 8/10, effort 4/10, implemented and covered by wire fixtures. Search streaming cancellation: impact 6/10, effort 7/10, deferred pending request-ID and lifecycle design. Voice settings, guardian review, gateway OAuth, MCP connector filtering, saved side-chat deletion, and the TypeScript indexed web-search option remain outside this sync’s typed convenience APIs. |
 | 0.172.0 sync | Implemented `ThreadListOptions.currentAccountOnly` on raw and high-level listing. Nil omits the filter and explicit booleans are forwarded. The server applies it to local history and leaves API-key sessions unfiltered. Refreshed spend-limit errors, model availability metadata, saved realtime inputs, and the optional model override on the existing low-level experimental sample RPC. The generator follows Rust Serde camelCase for realtime content fields and preserves unknown tags as raw JSON. |
 | Focused gap choice (0.172.0) | Account-scoped thread listing: impact 7/10, effort 2/10, implemented with wire fixtures. Search streaming cancellation: 6/10, 7/10, deferred pending lifecycle and cancellation fixtures. The matching search filter remains available through raw RPC. Other changes to experimental thread metadata, Bedrock provider selection and permission profile settings remain outside typed convenience APIs. |
 | 0.171.0 sync | Implemented `includedThreadIDs` through raw/high-level thread listing; nil is omitted and empty arrays match nothing. Regenerated account update reasons, MCP display metadata, user-verification fields, realtime history/transcripts and typed search partial notifications. Search orchestration/cancellation wrappers remain deferred. |

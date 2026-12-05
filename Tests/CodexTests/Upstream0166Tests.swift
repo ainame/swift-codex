@@ -24,6 +24,7 @@ struct Upstream0166Tests {
             "type": .string("imageGeneration"), "id": .string("image_166"),
             "status": .string("completed"), source: .string("image-source"),
             "generationId": .string("generation_166"),
+            "imageMetadata": ["width": 1024],
             "startedAtMs": .number(1_790_000_000_000),
             "completedAtMs": .number(1_790_000_000_123),
             "inputImages": .array([.object([
@@ -46,6 +47,7 @@ struct Upstream0166Tests {
             #expect(source == "fileId")
             #expect(value.fileId == "image-source")
             #expect(value.generationId == "generation_166")
+            #expect(value.imageMetadata?["width"] == 1024)
             #expect(value.inputImages?.first?.sha256 == "digest")
             #expect(value.startedAtMs == 1_790_000_000_000)
             #expect(value.completedAtMs == 1_790_000_000_123)
@@ -53,6 +55,7 @@ struct Upstream0166Tests {
             #expect(source == "result")
             #expect(value.result == "image-source")
             #expect(value.generationId == "generation_166")
+            #expect(value.imageMetadata?["width"] == 1024)
             #expect(value.inputImages?.first?.sha256 == "digest")
             #expect(value.startedAtMs == 1_790_000_000_000)
             #expect(value.completedAtMs == 1_790_000_000_123)

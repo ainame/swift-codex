@@ -8,6 +8,15 @@ The format is based on Keep a Changelog and this project uses tags without a `v`
 
 ## [Unreleased]
 
+### Added
+
+- Support structured JSON and error responses for dynamic tool calls that advertise the new result format.
+- Expose image generation metadata, MCP server startup duration, and prompt wellbeing results in typed app-server models.
+
+### Changed
+
+- Sync focused raw app-server schema coverage to `rust-v0.174.0` at `2d42293d1d32079068f1e4ed8aa70fdbf146ec01`.
+
 ## [0.172.0] - 2026-11-28
 
 ### Added

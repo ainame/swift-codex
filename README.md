@@ -71,7 +71,7 @@ The stream ends when the turn completes. You can also handle events such as `.it
 - Set the working directory, model, and sandbox in `ThreadOptions`. Use `.workspaceWrite` when a task needs to edit files.
 - Pass an array of `InputItem` values to `run` or `turn` to combine text with images, skills, or mentions. Set `TurnOptions.outputSchema` when you need a structured response.
 - Supply command and file-change approval handlers in `CodexConfig` if your application needs to ask the user before granting a request. The default handlers approve both kinds of request.
-- Register application-defined tools with `ThreadOptions.dynamicTools` and handle calls with `CodexConfig.dynamicToolCallHandler`. This API is experimental.
+- Register application-defined tools with `ThreadOptions.dynamicTools` and handle calls with `CodexConfig.dynamicToolCallHandler`. This API is experimental. When a request advertises `supportedResultFormat: .structuredContent`, the handler can return structured JSON or an error message.
 
 ## Examples and development
 
@@ -85,6 +85,6 @@ Run `swift test` to test the SDK. The suite uses a stub CLI, so tests can run wi
 
 ## Compatibility and license
 
-The API is under active development and may change between releases. Version 0.172.0 tracks upstream Codex 0.172.0. See the [changelog](CHANGELOG.md) for migration notes and the [upstream reference](UPSTREAM.md) for protocol coverage. Windows is currently unsupported.
+The API is under active development and may change between releases. The current development branch tracks upstream Codex 0.174.0. See the [changelog](CHANGELOG.md) for migration notes and the [upstream reference](UPSTREAM.md) for protocol coverage. Windows is currently unsupported.
 
 This project is a Swift port of the SDK work in [openai/codex](https://github.com/openai/codex), distributed under the [Apache License 2.0](LICENSE). See [NOTICE](NOTICE) for attribution.
