@@ -8,14 +8,17 @@ The format is based on Keep a Changelog and this project uses tags without a `v`
 
 ## [Unreleased]
 
+## [0.174.0] - 2026-12-09
+
 ### Added
 
-- Support structured JSON and error responses for dynamic tool calls that advertise the new result format.
-- Expose image generation metadata, MCP server startup duration, and prompt wellbeing results in typed app-server models.
+- Support structured JSON and error responses for dynamic tool calls that advertise the new result format. [#41](https://github.com/ainame/swift-codex/pull/41)
+- Expose image generation metadata, MCP server startup duration, and prompt wellbeing results in typed app-server models. [#41](https://github.com/ainame/swift-codex/pull/41)
 
 ### Changed
 
-- Sync focused raw app-server schema coverage to `rust-v0.174.0` at `2d42293d1d32079068f1e4ed8aa70fdbf146ec01`.
+- Sync focused raw app-server schema coverage to `rust-v0.174.0` at `2d42293d1d32079068f1e4ed8aa70fdbf146ec01`. [#41](https://github.com/ainame/swift-codex/pull/41)
+- Simplify the README around installation, a first conversation, and streaming. [#40](https://github.com/ainame/swift-codex/pull/40)
 
 ## [0.172.0] - 2026-11-28
 

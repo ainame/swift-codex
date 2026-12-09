@@ -18,7 +18,7 @@ The SDK looks for `codex` on your `PATH`. To use a specific binary, set `CodexCo
 In `Package.swift`, add the package to `dependencies`:
 
 ```swift
-.package(url: "https://github.com/ainame/swift-codex.git", from: "0.172.0")
+.package(url: "https://github.com/ainame/swift-codex.git", from: "0.174.0")
 ```
 
 Then add the library to your target’s dependencies:
@@ -85,6 +85,6 @@ Run `swift test` to test the SDK. The suite uses a stub CLI, so tests can run wi
 
 ## Compatibility and license
 
-The API is under active development and may change between releases. The current development branch tracks upstream Codex 0.174.0. See the [changelog](CHANGELOG.md) for migration notes and the [upstream reference](UPSTREAM.md) for protocol coverage. Windows is currently unsupported.
+The API is under active development and may change between releases. Version 0.174.0 tracks upstream Codex 0.174.0. See the [changelog](CHANGELOG.md) for migration notes and the [upstream reference](UPSTREAM.md) for protocol coverage. Windows is currently unsupported.
 
 This project is a Swift port of the SDK work in [openai/codex](https://github.com/openai/codex), distributed under the [Apache License 2.0](LICENSE). See [NOTICE](NOTICE) for attribution.
