@@ -68,15 +68,15 @@ public struct DynamicToolCallResponse: ObjectModel {
         var object = additionalFields.filter { !Self.wireKeys.contains($0.key) }
         object["success"] = .bool(success)
         switch output {
-        case .contentItems(let items):
-            object["contentItems"] = try encodeJSONValue(items)
-        case .structuredContent(let content):
-            object["structuredContent"] = content
-        case .errorMessage(let message):
-            guard !success else {
-                throw EncodingError.invalidValue(success, .init(codingPath: encoder.codingPath, debugDescription: "A dynamic tool error requires success: false"))
-            }
-            object["errorMessage"] = .string(message)
+            case .contentItems(let items):
+                object["contentItems"] = try encodeJSONValue(items)
+            case .structuredContent(let content):
+                object["structuredContent"] = content
+            case .errorMessage(let message):
+                guard !success else {
+                    throw EncodingError.invalidValue(success, .init(codingPath: encoder.codingPath, debugDescription: "A dynamic tool error requires success: false"))
+                }
+                object["errorMessage"] = .string(message)
         }
         try JSONValue.object(object).encode(to: encoder)
     }
