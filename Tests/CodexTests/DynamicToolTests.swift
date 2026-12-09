@@ -110,6 +110,57 @@ struct DynamicToolTests {
         await codex.close()
     }
 
+    @Test(arguments: [false, true])
+    func sendsAdvertisedToolReplyFormats(failed: Bool) async throws {
+        let stub = try CodexStub()
+        defer { stub.cleanup() }
+        let request: JSONValue = [
+            "arguments": [:], "callId": "call-174", "namespace": nil,
+            "supportedResultFormat": "structuredContent",
+            "threadId": "thread_tools", "tool": "show_card", "turnId": "turn_tools",
+        ]
+        let expected: JSONValue = failed
+            ? ["errorMessage": "Card unavailable", "success": false]
+            : ["structuredContent": nil, "success": true, "futureField": 1]
+        try stub.configureAppServerInvocation(0, scenario: AppServerScenario(
+            threadStartResponses: [appServerThreadStartResponse(id: "thread_tools")],
+            turnStartResponses: [appServerTurnStartResponse(id: "turn_tools")],
+            turnStartSequences: [[
+                .request(id: 174, method: "item/tool/call", params: request),
+                .notification(method: "turn/completed", params: appServerTurnCompleted(threadID: "thread_tools", turnID: "turn_tools")),
+            ]]
+        ))
+        var config = stub.makeConfig()
+        config.dynamicToolCallHandler = { request in
+            #expect(request.supportedResultFormat == .structuredContent)
+            if failed {
+                return .init(errorMessage: "Card unavailable")
+            }
+            return .init(structuredContent: .null, success: true, additionalFields: ["futureField": 1])
+        }
+        let codex = try await Codex(config: config)
+        let thread = try await codex.startThread()
+        _ = try await thread.run("Show a card")
+        let reply = try #require(stub.appServerResponses(forInvocation: 0).first)
+        #expect(reply["id"] == 174)
+        #expect(reply["result"] == expected)
+        let decoded = try decodeJSONValue(DynamicToolCallResponse.self, from: expected)
+        #expect(decoded.output == (failed ? .errorMessage("Card unavailable") : .structuredContent(.null)))
+        #expect(decoded.rawJSON == expected)
+        await codex.close()
+    }
+
+    @Test(arguments: [
+        JSONValue.object(["contentItems": [], "structuredContent": nil, "success": true]),
+        JSONValue.object(["errorMessage": "failed", "success": true]),
+        JSONValue.object(["success": false]),
+    ])
+    func rejectsInvalidToolReplyFormats(reply: JSONValue) {
+        #expect(throws: DecodingError.self) {
+            try decodeJSONValue(DynamicToolCallResponse.self, from: reply)
+        }
+    }
+
     @Test
     func rejectsRegistrationOnResumeAndFork() async throws {
         let client = CodexRPCClient()

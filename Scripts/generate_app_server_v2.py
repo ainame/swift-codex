@@ -38,7 +38,6 @@ ROOT_TYPES = {
     "FeedbackSaveResponse",
     "DynamicToolSpec",
     "DynamicToolCallParams",
-    "DynamicToolCallResponse",
     "ExternalAgentConfigImportHistoriesReadResponse",
     "ExternalAgentConfigImportHistory",
     "GetAccountRateLimitsParams",
@@ -982,7 +981,12 @@ def main() -> None:
     for name in ("DynamicToolCallParams", "DynamicToolCallResponse"):
         standalone = json.loads((SCHEMA_PATH.parent / f"{name}.json").read_text())
         definitions.update(standalone.pop("definitions", {}))
-        definitions[name] = standalone
+        if name == "DynamicToolCallParams":
+            definitions[name] = standalone
+        else:
+            # The reply union is modeled by hand to preserve the Swift API and
+            # enforce the mutually exclusive fields used by Rust's decoder.
+            definitions.pop(name, None)
     # Rust uses serde(rename_all_fields = "camelCase") on this untagged
     # response. Its schemars export misses that attribute on BrowserLogin.
     switch_variants = definitions["AccountSessionsSwitchResponse"]["anyOf"]

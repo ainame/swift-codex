@@ -7,6 +7,7 @@ public struct DynamicToolCallParams: ObjectModel {
     public var arguments: JSONValue
     public var callId: String
     public var namespace: String?
+    public var supportedResultFormat: DynamicToolResultFormat?
     public var threadId: String
     public var tool: String
     public var turnId: String
@@ -16,6 +17,7 @@ public struct DynamicToolCallParams: ObjectModel {
         arguments: JSONValue,
         callId: String,
         namespace: String? = nil,
+        supportedResultFormat: DynamicToolResultFormat? = nil,
         threadId: String,
         tool: String,
         turnId: String,
@@ -24,6 +26,7 @@ public struct DynamicToolCallParams: ObjectModel {
         self.arguments = arguments
         self.callId = callId
         self.namespace = namespace
+        self.supportedResultFormat = supportedResultFormat
         self.threadId = threadId
         self.tool = tool
         self.turnId = turnId
@@ -40,6 +43,7 @@ public struct DynamicToolCallParams: ObjectModel {
         self.arguments = payload.arguments
         self.callId = payload.callId
         self.namespace = payload.namespace
+        self.supportedResultFormat = payload.supportedResultFormat
         self.threadId = payload.threadId
         self.tool = payload.tool
         self.turnId = payload.turnId
@@ -55,18 +59,20 @@ public struct DynamicToolCallParams: ObjectModel {
             arguments: arguments,
             callId: callId,
             namespace: namespace,
+            supportedResultFormat: supportedResultFormat,
             threadId: threadId,
             tool: tool,
             turnId: turnId
         )
     }
 
-    private static let knownKeys: Set<String> = ["arguments", "callId", "namespace", "threadId", "tool", "turnId"]
+    private static let knownKeys: Set<String> = ["arguments", "callId", "namespace", "supportedResultFormat", "threadId", "tool", "turnId"]
 
     private struct Payload: Codable, Hashable, Sendable {
         var arguments: JSONValue
         var callId: String
         var namespace: String?
+        var supportedResultFormat: DynamicToolResultFormat?
         var threadId: String
         var tool: String
         var turnId: String
@@ -75,6 +81,7 @@ public struct DynamicToolCallParams: ObjectModel {
             case arguments
             case callId
             case namespace
+            case supportedResultFormat
             case threadId
             case tool
             case turnId

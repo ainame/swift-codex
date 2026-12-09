@@ -9,6 +9,7 @@ public struct ResultThreadItem3: ObjectModel {
     public var failure: ImageGenerationFailure?
     public var generationId: String?
     public var id: String
+    public var imageMetadata: JSONObject?
     public var inputImages: [ImageGenerationInputImage]?
     public var revisedPrompt: String?
     public var savedPath: AbsolutePathBuf?
@@ -24,6 +25,7 @@ public struct ResultThreadItem3: ObjectModel {
         failure: ImageGenerationFailure? = nil,
         generationId: String? = nil,
         id: String,
+        imageMetadata: JSONObject? = nil,
         inputImages: [ImageGenerationInputImage]? = nil,
         revisedPrompt: String? = nil,
         savedPath: AbsolutePathBuf? = nil,
@@ -38,6 +40,7 @@ public struct ResultThreadItem3: ObjectModel {
         self.failure = failure
         self.generationId = generationId
         self.id = id
+        self.imageMetadata = imageMetadata
         self.inputImages = inputImages
         self.revisedPrompt = revisedPrompt
         self.savedPath = savedPath
@@ -60,6 +63,7 @@ public struct ResultThreadItem3: ObjectModel {
         self.failure = payload.failure
         self.generationId = payload.generationId
         self.id = payload.id
+        self.imageMetadata = payload.imageMetadata
         self.inputImages = payload.inputImages
         self.revisedPrompt = payload.revisedPrompt
         self.savedPath = payload.savedPath
@@ -81,6 +85,7 @@ public struct ResultThreadItem3: ObjectModel {
             failure: failure,
             generationId: generationId,
             id: id,
+            imageMetadata: imageMetadata,
             inputImages: inputImages,
             revisedPrompt: revisedPrompt,
             savedPath: savedPath,
@@ -91,7 +96,7 @@ public struct ResultThreadItem3: ObjectModel {
         )
     }
 
-    private static let knownKeys: Set<String> = ["completedAtMs", "startedAtMs", "failure", "generationId", "id", "inputImages", "revisedPrompt", "savedPath", "status", "transparentBackground", "type", "result"]
+    private static let knownKeys: Set<String> = ["completedAtMs", "startedAtMs", "failure", "generationId", "id", "imageMetadata", "inputImages", "revisedPrompt", "savedPath", "status", "transparentBackground", "type", "result"]
 
     private struct Payload: Codable, Hashable, Sendable {
         var completedAtMs: Int?
@@ -99,6 +104,7 @@ public struct ResultThreadItem3: ObjectModel {
         var failure: ImageGenerationFailure?
         var generationId: String?
         var id: String
+        var imageMetadata: JSONObject?
         var inputImages: [ImageGenerationInputImage]?
         var revisedPrompt: String?
         var savedPath: AbsolutePathBuf?
@@ -113,6 +119,7 @@ public struct ResultThreadItem3: ObjectModel {
             case failure
             case generationId
             case id
+            case imageMetadata
             case inputImages
             case revisedPrompt
             case savedPath

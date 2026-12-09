@@ -4,6 +4,7 @@
 import Foundation
 
 public struct McpServerStatusUpdatedNotification: ObjectModel {
+    public var durationMs: Int?
     public var environmentId: String?
     public var error: String?
     public var failureReason: McpServerStartupFailureReason?
@@ -13,6 +14,7 @@ public struct McpServerStatusUpdatedNotification: ObjectModel {
     public var additionalFields: JSONObject
 
     public init(
+        durationMs: Int? = nil,
         environmentId: String? = nil,
         error: String? = nil,
         failureReason: McpServerStartupFailureReason? = nil,
@@ -21,6 +23,7 @@ public struct McpServerStatusUpdatedNotification: ObjectModel {
         threadId: String? = nil,
         additionalFields: JSONObject = [:]
     ) {
+        self.durationMs = durationMs
         self.environmentId = environmentId
         self.error = error
         self.failureReason = failureReason
@@ -37,6 +40,7 @@ public struct McpServerStatusUpdatedNotification: ObjectModel {
     public init(from decoder: any Decoder) throws {
         let object = try decodeJSONObject(from: decoder, context: "McpServerStatusUpdatedNotification")
         let payload = try decodeJSONValue(Payload.self, from: .object(object))
+        self.durationMs = payload.durationMs
         self.environmentId = payload.environmentId
         self.error = payload.error
         self.failureReason = payload.failureReason
@@ -52,6 +56,7 @@ public struct McpServerStatusUpdatedNotification: ObjectModel {
 
     private var payload: Payload {
         Payload(
+            durationMs: durationMs,
             environmentId: environmentId,
             error: error,
             failureReason: failureReason,
@@ -61,9 +66,10 @@ public struct McpServerStatusUpdatedNotification: ObjectModel {
         )
     }
 
-    private static let knownKeys: Set<String> = ["environmentId", "error", "failureReason", "name", "status", "threadId"]
+    private static let knownKeys: Set<String> = ["durationMs", "environmentId", "error", "failureReason", "name", "status", "threadId"]
 
     private struct Payload: Codable, Hashable, Sendable {
+        var durationMs: Int?
         var environmentId: String?
         var error: String?
         var failureReason: McpServerStartupFailureReason?
@@ -72,6 +78,7 @@ public struct McpServerStatusUpdatedNotification: ObjectModel {
         var threadId: String?
 
         enum CodingKeys: String, CodingKey {
+            case durationMs
             case environmentId
             case error
             case failureReason
