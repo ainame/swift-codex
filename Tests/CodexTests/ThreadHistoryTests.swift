@@ -3,6 +3,66 @@ import Testing
 
 struct ThreadHistoryTests {
     @Test
+    func readsFlatTurnMetadataAndContinuesWithinTheSameTurn() async throws {
+        let stub = try CodexStub()
+        defer { stub.cleanup() }
+
+        let attachment: JSONValue = [
+            "turnId": "turn-1", "sourceItemId": nil, "firstSeenOrdinal": 5,
+            "record": ["type": "attachment", "path": "notes.txt"],
+        ]
+        let futureRecord: JSONValue = ["type": "futureAttachment", "path": "future.txt"]
+        let turnWithMetadata: JSONValue = [
+            "id": "turn-1", "items": [], "status": "completed",
+            "metadata": ["data": [attachment], "nextCursor": "metadata/page=="],
+        ]
+        try stub.configureAppServerInvocation(0, scenario: AppServerScenario(
+            rpcResponses: [
+                "thread/metadata/list": [
+                    "data": [[
+                        "turnId": "turn-1", "sourceItemId": nil, "firstSeenOrdinal": 6,
+                        "record": futureRecord,
+                    ]],
+                    "nextCursor": nil,
+                    "unavailableTurnIds": ["turn-3"],
+                ],
+            ],
+            threadStartResponses: [appServerThreadStartResponse(id: "thread-history")],
+            threadTurnPages: [[
+                "data": [turnWithMetadata, makeTurn(id: "turn-2").rawJSON],
+                "nextCursor": nil, "backwardsCursor": nil,
+            ]]
+        ))
+
+        let codex = try await Codex(config: stub.makeConfig())
+        let thread = try await codex.startThread()
+        let turns: [Turn] = try await thread.listTurns(itemsView: .summary).data
+        #expect(turns.map(\.id) == ["turn-1", "turn-2"])
+        #expect(turns.last?.metadata == nil)
+        let metadata = try #require(turns.first?.metadata)
+        let record = try #require(metadata.data.first?.record)
+        guard case .attachment(let input) = record else {
+            Issue.record("Expected an attachment")
+            return
+        }
+        #expect(input.path.rawValue == "notes.txt")
+
+        let next = try await thread.listTurnMetadata(
+            turnID: "turn-1", cursor: try #require(metadata.nextCursor), limit: 5
+        )
+        #expect(next.data.first?.record == .unknown(futureRecord))
+        #expect(next.nextCursor == nil)
+        #expect(next.unavailableTurnIds == ["turn-3"])
+
+        let messages = try stub.appServerMessages(forInvocation: 0)
+        let request = try #require(messages.first { $0["method"] == "thread/metadata/list" })
+        #expect(request.objectValue(forKey: "params") == [
+            "threadId": "thread-history", "turnId": "turn-1", "cursor": "metadata/page==", "limit": 5,
+        ])
+        await codex.close()
+    }
+
+    @Test
     func forwardsHistoryCursorsAndItemAnchor() async throws {
         let stub = try CodexStub()
         defer { stub.cleanup() }

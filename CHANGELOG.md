@@ -8,6 +8,16 @@ The format is based on Keep a Changelog and this project uses tags without a `v`
 
 ## [Unreleased]
 
+### Added
+
+- Read saved turn metadata in summary history and continue it with the experimental `CodexThread.listTurnMetadata` or `CodexRPCClient.threadMetadataList` API.
+- Expose sample text deltas and spend-control units in typed models. Swift migration for exhaustive switches: handle `CodexNotificationPayload.threadSampleTextDelta` and the new `PlanType` cases `.hcConsumption`, `.law`, and `.finserv`.
+
+### Changed
+
+- Sync focused raw app-server schema coverage to `rust-v0.177.3` at `58a34cdec07973026e933ce8ee6d436df11d22b9`.
+- **BREAKING**: `ImageGenerationInputImage.path` uses `LegacyAppPathString`. Convert explicit `AbsolutePathBuf` values with `LegacyAppPathString(rawValue: path.rawValue)`.
+
 ## [0.174.0] - 2026-12-09
 
 ### Added

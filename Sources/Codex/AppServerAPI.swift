@@ -495,6 +495,15 @@ public actor CodexRPCClient {
         )
     }
 
+    /// Reads one metadata page. Requires the server's experimental API capability.
+    public func threadMetadataList(_ params: ThreadMetadataListParams) async throws -> ThreadMetadataListResponse {
+        try await request(
+            "thread/metadata/list",
+            params: encodeJSONObjectValue(params, context: "ThreadMetadataListParams"),
+            responseType: ThreadMetadataListResponse.self
+        )
+    }
+
     /// Setting output deferral flags requires the server's experimental API capability.
     public func threadItemsList(_ params: ThreadItemsListParams) async throws -> ThreadItemsListResponse {
         try await request(
@@ -1071,6 +1080,18 @@ public struct CodexThread: Sendable {
     ) async throws -> ThreadTurnsListResponse {
         try await client.threadTurnsList(.init(
             cursor: cursor, itemsView: itemsView, limit: limit, sortDirection: sortDirection, threadId: id
+        ))
+    }
+
+    /// Continues a saved metadata page. Keep the same turn scope when passing a cursor.
+    /// Requires the server's experimental API capability.
+    public func listTurnMetadata(
+        turnID: String? = nil,
+        cursor: String? = nil,
+        limit: Int? = nil
+    ) async throws -> ThreadMetadataListResponse {
+        try await client.threadMetadataList(.init(
+            cursor: cursor, limit: limit, threadId: id, turnId: turnID
         ))
     }
 
