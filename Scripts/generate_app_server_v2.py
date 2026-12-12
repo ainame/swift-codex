@@ -113,6 +113,7 @@ EXPERIMENTAL_ROOT_TYPES = {
     "ThreadSampleParams", "ThreadSampleResponse",
     "ThreadSampleCancelParams", "ThreadSampleCancelResponse",
     "ThreadMemoryReadParams", "ThreadMemoryReadResponse",
+    "ThreadMetadataListParams", "ThreadMetadataListResponse",
     "GcpSetupParams", "GcpSetupResponse",
     "AccountSessionsListParams", "AccountSessionsResponse",
     "AccountSessionsSwitchParams", "AccountSessionsSwitchResponse",
@@ -673,7 +674,10 @@ def render_union(name: str, schema: dict, registry: Registry) -> str:
                 f"        if let value = try? decodeJSONValue({type_name}.self, from: raw) {{ self = .{case_name}(value); return }}"
             )
 
-    if name in {"McpServerElicitationRequestParams", "CommandAction", "ThreadRealtimeItem"}:
+    if name in {
+        "McpServerElicitationRequestParams", "CommandAction", "ThreadRealtimeItem",
+        "ThreadTurnMetadataRecord",
+    }:
         # These wire tags select distinct payloads. Never reinterpret an
         # unsupported or invalid tagged payload via open enum fallbacks.
         decode_attempts = []
@@ -948,6 +952,17 @@ def main() -> None:
         for dependency, definition in standalone.pop("definitions", {}).items():
             definitions.setdefault(dependency, definition)
         definitions[name] = standalone
+    # Upstream flattens Turn into each list entry. Keep the public [Turn] page
+    # while exposing the optional metadata that experimental servers send.
+    turns_export = json.loads(exports["v2/ThreadTurnsListResponse.json"])
+    turns_definitions = turns_export["definitions"]
+    definitions["ThreadTurnMetadataPage"] = turns_definitions["ThreadTurnMetadataPage"]
+    definitions["Turn"]["properties"]["metadata"] = (
+        turns_definitions["ThreadTurnsListTurn"]["properties"]["metadata"]
+    )
+    definitions["ThreadTurnsListResponse"]["properties"]["data"]["items"] = {
+        "$ref": "#/definitions/Turn"
+    }
     for name in sorted(SERVER_HANDLER_ROOT_TYPES):
         # Legacy handlers remain available for pre-0.171 servers.
         if name in {"CurrentTimeReadParams", "CurrentTimeReadResponse"}:

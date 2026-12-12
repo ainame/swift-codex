@@ -6,15 +6,18 @@ import Foundation
 public struct GetAccountRateLimitsParams: ObjectModel {
     public var excludeResetCreditDetails: Bool?
     public var supportsLunaReserve: Bool?
+    public var threadId: String?
     public var additionalFields: JSONObject
 
     public init(
         excludeResetCreditDetails: Bool? = nil,
         supportsLunaReserve: Bool? = nil,
+        threadId: String? = nil,
         additionalFields: JSONObject = [:]
     ) {
         self.excludeResetCreditDetails = excludeResetCreditDetails
         self.supportsLunaReserve = supportsLunaReserve
+        self.threadId = threadId
         self.additionalFields = additionalFields
     }
 
@@ -27,6 +30,7 @@ public struct GetAccountRateLimitsParams: ObjectModel {
         let payload = try decodeJSONValue(Payload.self, from: .object(object))
         self.excludeResetCreditDetails = payload.excludeResetCreditDetails
         self.supportsLunaReserve = payload.supportsLunaReserve
+        self.threadId = payload.threadId
         self.additionalFields = object.filter { !Self.knownKeys.contains($0.key) }
     }
 
@@ -37,19 +41,22 @@ public struct GetAccountRateLimitsParams: ObjectModel {
     private var payload: Payload {
         Payload(
             excludeResetCreditDetails: excludeResetCreditDetails,
-            supportsLunaReserve: supportsLunaReserve
+            supportsLunaReserve: supportsLunaReserve,
+            threadId: threadId
         )
     }
 
-    private static let knownKeys: Set<String> = ["excludeResetCreditDetails", "supportsLunaReserve"]
+    private static let knownKeys: Set<String> = ["excludeResetCreditDetails", "supportsLunaReserve", "threadId"]
 
     private struct Payload: Codable, Hashable, Sendable {
         var excludeResetCreditDetails: Bool?
         var supportsLunaReserve: Bool?
+        var threadId: String?
 
         enum CodingKeys: String, CodingKey {
             case excludeResetCreditDetails
             case supportsLunaReserve
+            case threadId
         }
     }
 }

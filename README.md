@@ -66,6 +66,10 @@ print()
 
 The stream ends when the turn completes. You can also handle events such as `.itemCompleted` to show tool activity. Each turn supports one active stream.
 
+## Read saved turn metadata
+
+On servers that support experimental metadata, call `thread.listTurns(itemsView: .summary)` to read the first metadata page on each stored turn. If `turn.metadata?.nextCursor` is present, pass it to `thread.listTurnMetadata(turnID: turn.id, cursor: cursor)`. Keep the same turn ID on subsequent pages.
+
 ## Configuration
 
 - Set the working directory, model, and sandbox in `ThreadOptions`. Use `.workspaceWrite` when a task needs to edit files.
@@ -85,6 +89,6 @@ Run `swift test` to test the SDK. The suite uses a stub CLI, so tests can run wi
 
 ## Compatibility and license
 
-The API is under active development and may change between releases. Version 0.174.0 tracks upstream Codex 0.174.0. See the [changelog](CHANGELOG.md) for migration notes and the [upstream reference](UPSTREAM.md) for protocol coverage. Windows is currently unsupported.
+The API is under active development and may change between releases. The published Swift package 0.174.0 tracks upstream Codex 0.174.0. This checkout tracks upstream Codex 0.177.3. See the [changelog](CHANGELOG.md) for migration notes and the [upstream reference](UPSTREAM.md) for protocol coverage. Windows is currently unsupported.
 
 This project is a Swift port of the SDK work in [openai/codex](https://github.com/openai/codex), distributed under the [Apache License 2.0](LICENSE). See [NOTICE](NOTICE) for attribution.
