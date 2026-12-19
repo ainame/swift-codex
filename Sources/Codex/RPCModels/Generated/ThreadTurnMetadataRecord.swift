@@ -5,9 +5,17 @@ import Foundation
 
 public enum ThreadTurnMetadataRecord: RawJSONRepresentable {
 
+    case fileEdits(FileEditsThreadTurnMetadataRecord)
+    case toolCard(ToolCardThreadTurnMetadataRecord)
+    case mcpToolCall(McpToolCallThreadTurnMetadataRecord)
+    case agent(AgentThreadTurnMetadataRecord)
+    case command(CommandThreadTurnMetadataRecord)
+    case reasoning(ReasoningThreadTurnMetadataRecord)
+    case commentary(CommentaryThreadTurnMetadataRecord)
     case steer(SteerThreadTurnMetadataRecord)
     case steerInlineImage(SteerInlineImageThreadTurnMetadataRecord)
     case attachment(AttachmentThreadTurnMetadataRecord)
+    case generatedImage(GeneratedImageThreadTurnMetadataRecord)
     case webSearch(WebSearchThreadTurnMetadataRecord)
     case unknown(JSONValue)
 
@@ -22,6 +30,41 @@ public enum ThreadTurnMetadataRecord: RawJSONRepresentable {
         }
         if case .object(let object) = raw, let discriminator = object["type"]?.stringValue {
             switch discriminator {
+            case "fileEdits":
+                if let value = try? decodeJSONValue(FileEditsThreadTurnMetadataRecord.self, from: raw) {
+                    self = .fileEdits(value)
+                    return
+                }
+            case "toolCard":
+                if let value = try? decodeJSONValue(ToolCardThreadTurnMetadataRecord.self, from: raw) {
+                    self = .toolCard(value)
+                    return
+                }
+            case "mcpToolCall":
+                if let value = try? decodeJSONValue(McpToolCallThreadTurnMetadataRecord.self, from: raw) {
+                    self = .mcpToolCall(value)
+                    return
+                }
+            case "agent":
+                if let value = try? decodeJSONValue(AgentThreadTurnMetadataRecord.self, from: raw) {
+                    self = .agent(value)
+                    return
+                }
+            case "command":
+                if let value = try? decodeJSONValue(CommandThreadTurnMetadataRecord.self, from: raw) {
+                    self = .command(value)
+                    return
+                }
+            case "reasoning":
+                if let value = try? decodeJSONValue(ReasoningThreadTurnMetadataRecord.self, from: raw) {
+                    self = .reasoning(value)
+                    return
+                }
+            case "commentary":
+                if let value = try? decodeJSONValue(CommentaryThreadTurnMetadataRecord.self, from: raw) {
+                    self = .commentary(value)
+                    return
+                }
             case "steer":
                 if let value = try? decodeJSONValue(SteerThreadTurnMetadataRecord.self, from: raw) {
                     self = .steer(value)
@@ -35,6 +78,11 @@ public enum ThreadTurnMetadataRecord: RawJSONRepresentable {
             case "attachment":
                 if let value = try? decodeJSONValue(AttachmentThreadTurnMetadataRecord.self, from: raw) {
                     self = .attachment(value)
+                    return
+                }
+            case "generatedImage":
+                if let value = try? decodeJSONValue(GeneratedImageThreadTurnMetadataRecord.self, from: raw) {
+                    self = .generatedImage(value)
                     return
                 }
             case "webSearch":
@@ -52,9 +100,17 @@ public enum ThreadTurnMetadataRecord: RawJSONRepresentable {
     public func encode(to encoder: any Encoder) throws {
         switch self {
 
+        case .fileEdits(let value): try value.encode(to: encoder)
+        case .toolCard(let value): try value.encode(to: encoder)
+        case .mcpToolCall(let value): try value.encode(to: encoder)
+        case .agent(let value): try value.encode(to: encoder)
+        case .command(let value): try value.encode(to: encoder)
+        case .reasoning(let value): try value.encode(to: encoder)
+        case .commentary(let value): try value.encode(to: encoder)
         case .steer(let value): try value.encode(to: encoder)
         case .steerInlineImage(let value): try value.encode(to: encoder)
         case .attachment(let value): try value.encode(to: encoder)
+        case .generatedImage(let value): try value.encode(to: encoder)
         case .webSearch(let value): try value.encode(to: encoder)
         case .unknown(let value):
             try value.encode(to: encoder)
@@ -64,9 +120,17 @@ public enum ThreadTurnMetadataRecord: RawJSONRepresentable {
     public var rawJSON: JSONValue {
         switch self {
 
+        case .fileEdits(let value): return losslessEncodeJSONValue(value, context: "ThreadTurnMetadataRecord.fileEdits")
+        case .toolCard(let value): return losslessEncodeJSONValue(value, context: "ThreadTurnMetadataRecord.toolCard")
+        case .mcpToolCall(let value): return losslessEncodeJSONValue(value, context: "ThreadTurnMetadataRecord.mcpToolCall")
+        case .agent(let value): return losslessEncodeJSONValue(value, context: "ThreadTurnMetadataRecord.agent")
+        case .command(let value): return losslessEncodeJSONValue(value, context: "ThreadTurnMetadataRecord.command")
+        case .reasoning(let value): return losslessEncodeJSONValue(value, context: "ThreadTurnMetadataRecord.reasoning")
+        case .commentary(let value): return losslessEncodeJSONValue(value, context: "ThreadTurnMetadataRecord.commentary")
         case .steer(let value): return losslessEncodeJSONValue(value, context: "ThreadTurnMetadataRecord.steer")
         case .steerInlineImage(let value): return losslessEncodeJSONValue(value, context: "ThreadTurnMetadataRecord.steerInlineImage")
         case .attachment(let value): return losslessEncodeJSONValue(value, context: "ThreadTurnMetadataRecord.attachment")
+        case .generatedImage(let value): return losslessEncodeJSONValue(value, context: "ThreadTurnMetadataRecord.generatedImage")
         case .webSearch(let value): return losslessEncodeJSONValue(value, context: "ThreadTurnMetadataRecord.webSearch")
         case .unknown(let value):
             return value

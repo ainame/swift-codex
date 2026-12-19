@@ -6,15 +6,18 @@ import Foundation
 public struct AccountSessionsResponse: ObjectModel {
     public var activeSessionId: String?
     public var sessions: [AccountSession]
+    public var supportsChatgptAccountSwitching: Bool?
     public var additionalFields: JSONObject
 
     public init(
         activeSessionId: String? = nil,
         sessions: [AccountSession],
+        supportsChatgptAccountSwitching: Bool? = nil,
         additionalFields: JSONObject = [:]
     ) {
         self.activeSessionId = activeSessionId
         self.sessions = sessions
+        self.supportsChatgptAccountSwitching = supportsChatgptAccountSwitching
         self.additionalFields = additionalFields
     }
 
@@ -27,6 +30,7 @@ public struct AccountSessionsResponse: ObjectModel {
         let payload = try decodeJSONValue(Payload.self, from: .object(object))
         self.activeSessionId = payload.activeSessionId
         self.sessions = payload.sessions
+        self.supportsChatgptAccountSwitching = payload.supportsChatgptAccountSwitching
         self.additionalFields = object.filter { !Self.knownKeys.contains($0.key) }
     }
 
@@ -37,19 +41,22 @@ public struct AccountSessionsResponse: ObjectModel {
     private var payload: Payload {
         Payload(
             activeSessionId: activeSessionId,
-            sessions: sessions
+            sessions: sessions,
+            supportsChatgptAccountSwitching: supportsChatgptAccountSwitching
         )
     }
 
-    private static let knownKeys: Set<String> = ["activeSessionId", "sessions"]
+    private static let knownKeys: Set<String> = ["activeSessionId", "sessions", "supportsChatgptAccountSwitching"]
 
     private struct Payload: Codable, Hashable, Sendable {
         var activeSessionId: String?
         var sessions: [AccountSession]
+        var supportsChatgptAccountSwitching: Bool?
 
         enum CodingKeys: String, CodingKey {
             case activeSessionId
             case sessions
+            case supportsChatgptAccountSwitching
         }
     }
 }

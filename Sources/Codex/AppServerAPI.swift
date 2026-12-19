@@ -1366,6 +1366,11 @@ extension CodexRPCClient {
         try await request("account/gcp/setup", params: encodeJSONObjectValue(params, context: "GcpSetupParams"), responseType: GcpSetupResponse.self)
     }
 
+    /// Starts an experimental browser authorization for an additional ChatGPT login.
+    public func accountSessionAdd(_ params: AccountSessionsAddParams = .init()) async throws -> AccountSessionsAddResponse {
+        try await request("accountSession/add", params: encodeJSONObjectValue(params, context: "AccountSessionsAddParams"), responseType: AccountSessionsAddResponse.self)
+    }
+
     public func accountSessionList(_ params: AccountSessionsListParams = .init()) async throws -> AccountSessionsResponse {
         try await request("accountSession/list", params: encodeJSONObjectValue(params, context: "AccountSessionsListParams"), responseType: AccountSessionsResponse.self)
     }
@@ -1382,6 +1387,11 @@ extension CodexRPCClient {
 extension Codex {
     public func gcpSetup(_ params: GcpSetupParams) async throws -> GcpSetupResponse {
         try await client.gcpSetup(params)
+    }
+
+    /// Returns the pending login ID and authorization URL for the caller to open.
+    public func addAccountSession(_ params: AccountSessionsAddParams = .init()) async throws -> AccountSessionsAddResponse {
+        try await client.accountSessionAdd(params)
     }
 
     public func accountSessions(_ params: AccountSessionsListParams = .init()) async throws -> AccountSessionsResponse {

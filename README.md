@@ -89,6 +89,6 @@ Run `swift test` to test the SDK. The suite uses a stub CLI, so tests can run wi
 
 ## Compatibility and license
 
-The API is under active development and may change between releases. The published Swift package 0.174.0 tracks upstream Codex 0.174.0. This checkout tracks upstream Codex 0.177.3. See the [changelog](CHANGELOG.md) for migration notes and the [upstream reference](UPSTREAM.md) for protocol coverage. Windows is currently unsupported.
+The API is under active development and may change between releases. The published Swift package 0.174.0 tracks upstream Codex 0.174.0. This checkout tracks upstream Codex 0.179.0. See the [changelog](CHANGELOG.md) for migration notes and the [upstream reference](UPSTREAM.md) for protocol coverage. Windows is currently unsupported.
 
 This project is a Swift port of the SDK work in [openai/codex](https://github.com/openai/codex), distributed under the [Apache License 2.0](LICENSE). See [NOTICE](NOTICE) for attribution.

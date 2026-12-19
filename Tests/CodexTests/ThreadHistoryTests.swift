@@ -73,7 +73,7 @@ struct ThreadHistoryTests {
         try stub.configureAppServerInvocation(0, scenario: AppServerScenario(
             threadStartResponses: [appServerThreadStartResponse(id: "thread-history")],
             threadTurnPages: [
-                ["data": [makeTurn(id: "turn-1").rawJSON], "nextCursor": "next/turn==", "backwardsCursor": "back/turn=="],
+                ["data": [makeTurn(id: "turn-1").rawJSON], "nextCursor": "next/turn==", "backwardsCursor": "back/turn==", "itemsRevision": "revision-1"],
                 ["data": [], "nextCursor": nil, "backwardsCursor": nil],
             ],
             threadItemPages: [
@@ -87,9 +87,11 @@ struct ThreadHistoryTests {
         let turns = try await thread.listTurns(itemsView: .summary, limit: 1, sortDirection: .desc)
         #expect(turns.data.map(\.id) == ["turn-1"])
         #expect(turns.nextCursor == "next/turn==")
+        #expect(turns.itemsRevision == "revision-1")
         let backwards = try #require(turns.backwardsCursor)
         let reversed = try await thread.listTurns(cursor: backwards, sortDirection: .asc)
         #expect(reversed.nextCursor == nil)
+        #expect(reversed.itemsRevision == nil)
 
         let items = try await thread.listItems(
             turnID: "turn-1",

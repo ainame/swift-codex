@@ -11,6 +11,7 @@ public struct ThreadResumeResponse: ObjectModel {
     public var disabledPluginIds: [String]?
     public var instructionSources: [LegacyAppPathString]?
     public var itemsBackwardsCursor: String?
+    public var itemsRevision: String?
     public var model: String
     public var modelProvider: String
     public var reasoningEffort: ReasoningEffort?
@@ -28,6 +29,7 @@ public struct ThreadResumeResponse: ObjectModel {
         disabledPluginIds: [String]? = nil,
         instructionSources: [LegacyAppPathString]? = nil,
         itemsBackwardsCursor: String? = nil,
+        itemsRevision: String? = nil,
         model: String,
         modelProvider: String,
         reasoningEffort: ReasoningEffort? = nil,
@@ -44,6 +46,7 @@ public struct ThreadResumeResponse: ObjectModel {
         self.disabledPluginIds = disabledPluginIds
         self.instructionSources = instructionSources
         self.itemsBackwardsCursor = itemsBackwardsCursor
+        self.itemsRevision = itemsRevision
         self.model = model
         self.modelProvider = modelProvider
         self.reasoningEffort = reasoningEffort
@@ -68,6 +71,7 @@ public struct ThreadResumeResponse: ObjectModel {
         self.disabledPluginIds = payload.disabledPluginIds
         self.instructionSources = payload.instructionSources
         self.itemsBackwardsCursor = payload.itemsBackwardsCursor
+        self.itemsRevision = payload.itemsRevision
         self.model = payload.model
         self.modelProvider = payload.modelProvider
         self.reasoningEffort = payload.reasoningEffort
@@ -91,6 +95,7 @@ public struct ThreadResumeResponse: ObjectModel {
             disabledPluginIds: disabledPluginIds,
             instructionSources: instructionSources,
             itemsBackwardsCursor: itemsBackwardsCursor,
+            itemsRevision: itemsRevision,
             model: model,
             modelProvider: modelProvider,
             reasoningEffort: reasoningEffort,
@@ -101,7 +106,7 @@ public struct ThreadResumeResponse: ObjectModel {
         )
     }
 
-    private static let knownKeys: Set<String> = ["approvalPolicy", "approvalsReviewer", "collaborationMode", "cwd", "disabledPluginIds", "instructionSources", "itemsBackwardsCursor", "model", "modelProvider", "reasoningEffort", "sandbox", "serviceTier", "thread", "turnsBackwardsCursor"]
+    private static let knownKeys: Set<String> = ["approvalPolicy", "approvalsReviewer", "collaborationMode", "cwd", "disabledPluginIds", "instructionSources", "itemsBackwardsCursor", "itemsRevision", "model", "modelProvider", "reasoningEffort", "sandbox", "serviceTier", "thread", "turnsBackwardsCursor"]
 
     private struct Payload: Codable, Hashable, Sendable {
         var approvalPolicy: AskForApproval
@@ -111,6 +116,7 @@ public struct ThreadResumeResponse: ObjectModel {
         var disabledPluginIds: [String]?
         var instructionSources: [LegacyAppPathString]?
         var itemsBackwardsCursor: String?
+        var itemsRevision: String?
         var model: String
         var modelProvider: String
         var reasoningEffort: ReasoningEffort?
@@ -127,6 +133,7 @@ public struct ThreadResumeResponse: ObjectModel {
             case disabledPluginIds
             case instructionSources
             case itemsBackwardsCursor
+            case itemsRevision
             case model
             case modelProvider
             case reasoningEffort
@@ -145,6 +152,7 @@ public struct ThreadResumeResponse: ObjectModel {
             disabledPluginIds: [String]?,
             instructionSources: [LegacyAppPathString]?,
             itemsBackwardsCursor: String?,
+            itemsRevision: String?,
             model: String,
             modelProvider: String,
             reasoningEffort: ReasoningEffort?,
@@ -160,6 +168,7 @@ public struct ThreadResumeResponse: ObjectModel {
             self.disabledPluginIds = disabledPluginIds
             self.instructionSources = instructionSources
             self.itemsBackwardsCursor = itemsBackwardsCursor
+            self.itemsRevision = itemsRevision
             self.model = model
             self.modelProvider = modelProvider
             self.reasoningEffort = reasoningEffort
@@ -178,6 +187,7 @@ public struct ThreadResumeResponse: ObjectModel {
             self.disabledPluginIds = try container.decodeIfPresent([String].self, forKey: .disabledPluginIds)
             self.instructionSources = try container.decodeIfPresent([LegacyAppPathString].self, forKey: .instructionSources)
             self.itemsBackwardsCursor = try container.decodeIfPresent(String.self, forKey: .itemsBackwardsCursor)
+            self.itemsRevision = try container.decodeIfPresent(String.self, forKey: .itemsRevision)
             self.model = try container.decode(String.self, forKey: .model)
             self.modelProvider = try container.decode(String.self, forKey: .modelProvider)
             self.reasoningEffort = try container.decodeIfPresent(ReasoningEffort.self, forKey: .reasoningEffort)

@@ -6,17 +6,20 @@ import Foundation
 public struct ThreadTurnsListResponse: ObjectModel {
     public var backwardsCursor: String?
     public var data: [Turn]
+    public var itemsRevision: String?
     public var nextCursor: String?
     public var additionalFields: JSONObject
 
     public init(
         backwardsCursor: String? = nil,
         data: [Turn],
+        itemsRevision: String? = nil,
         nextCursor: String? = nil,
         additionalFields: JSONObject = [:]
     ) {
         self.backwardsCursor = backwardsCursor
         self.data = data
+        self.itemsRevision = itemsRevision
         self.nextCursor = nextCursor
         self.additionalFields = additionalFields
     }
@@ -30,6 +33,7 @@ public struct ThreadTurnsListResponse: ObjectModel {
         let payload = try decodeJSONValue(Payload.self, from: .object(object))
         self.backwardsCursor = payload.backwardsCursor
         self.data = payload.data
+        self.itemsRevision = payload.itemsRevision
         self.nextCursor = payload.nextCursor
         self.additionalFields = object.filter { !Self.knownKeys.contains($0.key) }
     }
@@ -42,20 +46,23 @@ public struct ThreadTurnsListResponse: ObjectModel {
         Payload(
             backwardsCursor: backwardsCursor,
             data: data,
+            itemsRevision: itemsRevision,
             nextCursor: nextCursor
         )
     }
 
-    private static let knownKeys: Set<String> = ["backwardsCursor", "data", "nextCursor"]
+    private static let knownKeys: Set<String> = ["backwardsCursor", "data", "itemsRevision", "nextCursor"]
 
     private struct Payload: Codable, Hashable, Sendable {
         var backwardsCursor: String?
         var data: [Turn]
+        var itemsRevision: String?
         var nextCursor: String?
 
         enum CodingKeys: String, CodingKey {
             case backwardsCursor
             case data
+            case itemsRevision
             case nextCursor
         }
     }

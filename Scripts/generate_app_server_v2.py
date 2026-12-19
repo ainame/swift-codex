@@ -115,6 +115,7 @@ EXPERIMENTAL_ROOT_TYPES = {
     "ThreadMemoryReadParams", "ThreadMemoryReadResponse",
     "ThreadMetadataListParams", "ThreadMetadataListResponse",
     "GcpSetupParams", "GcpSetupResponse",
+    "AccountSessionsAddParams", "AccountSessionsAddResponse",
     "AccountSessionsListParams", "AccountSessionsResponse",
     "AccountSessionsSwitchParams", "AccountSessionsSwitchResponse",
 }
@@ -957,9 +958,9 @@ def main() -> None:
     turns_export = json.loads(exports["v2/ThreadTurnsListResponse.json"])
     turns_definitions = turns_export["definitions"]
     definitions["ThreadTurnMetadataPage"] = turns_definitions["ThreadTurnMetadataPage"]
-    definitions["Turn"]["properties"]["metadata"] = (
-        turns_definitions["ThreadTurnsListTurn"]["properties"]["metadata"]
-    )
+    list_entry_ref = turns_export["properties"]["data"]["items"]["$ref"]
+    list_entry = turns_definitions[list_entry_ref.rsplit("/", 1)[-1]]
+    definitions["Turn"]["properties"]["metadata"] = list_entry["properties"]["metadata"]
     definitions["ThreadTurnsListResponse"]["properties"]["data"]["items"] = {
         "$ref": "#/definitions/Turn"
     }

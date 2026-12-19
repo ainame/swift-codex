@@ -59,6 +59,7 @@ struct TypedRequestTests {
             "account/gcp/setup": ["future": true],
             "accountSession/list": ["activeSessionId": "session", "sessions": [], "future": true],
             "accountSession/switch": switchResult,
+            "accountSession/add": ["authUrl": "https://example.test/add", "loginId": "add-login", "future": true],
             "feedback/save": ["savedPath": "/tmp/feedback.zip", "threadId": "thread", "future": true],
         ]))
         let client = CodexRPCClient(config: stub.makeConfig())
@@ -77,6 +78,11 @@ struct TypedRequestTests {
         #expect(setup.additionalFields["future"] == true)
         let sessions = try await client.accountSessionList(.init(refreshWorkspaceMetadata: true))
         #expect(sessions.activeSessionId == "session")
+        #expect(sessions.supportsChatgptAccountSwitching == nil)
+        let added = try await client.accountSessionAdd(.init(switchToAddedAccount: true))
+        #expect(added.loginId == "add-login")
+        #expect(added.authUrl == "https://example.test/add")
+        #expect(added.additionalFields["future"] == true)
         let switched = try await client.accountSessionSwitch(.init(accountId: "workspace", allowBrowserLogin: true, sessionId: "session"))
         if browserLogin {
             guard case .browserLogin(let login) = switched else { Issue.record("Expected browser login"); return }
@@ -101,6 +107,7 @@ struct TypedRequestTests {
         #expect(try sent("thread/sample/cancel")["params"] == ["requestId": "sample-cancel-id"])
         #expect(try sent("thread/memory/read")["params"] == ["threadId": "thread"])
         #expect(try sent("account/gcp/setup")["params"] == ["credentialFile": "/tmp/credentials.json", "location": "global", "projectId": "project"])
+        #expect(try sent("accountSession/add")["params"] == ["switchToAddedAccount": true])
         #expect(try sent("accountSession/list")["params"] == ["refreshWorkspaceMetadata": true])
         #expect(try sent("accountSession/switch")["params"] == ["accountId": "workspace", "allowBrowserLogin": true, "sessionId": "session"])
         #expect(try sent("feedback/save")["params"] == feedbackParams.rawJSON)
@@ -118,6 +125,7 @@ struct TypedRequestTests {
                 "thread/sample/cancel": [:], "thread/memory/read": [:],
                 "account/gcp/setup": [:], "accountSession/list": ["sessions": []],
                 "accountSession/switch": ["sessions": []],
+                "accountSession/add": ["authUrl": "https://example.test/add", "loginId": "add-login"],
                 "feedback/save": ["savedPath": "/tmp/feedback.zip", "threadId": "thread"],
             ], threadStartResponses: [appServerThreadStartResponse(id: "thread")]
         ))
@@ -129,9 +137,11 @@ struct TypedRequestTests {
         #expect(try await thread.memory().summary == nil)
         _ = try await codex.gcpSetup(.init(projectId: "project"))
         _ = try await codex.accountSessions()
+        #expect(try await codex.addAccountSession().loginId == "add-login")
         _ = try await codex.switchAccountSession(.init(accountId: "workspace", sessionId: "session"))
         _ = try await codex.saveFeedback(.init(classification: "bug", savePath: .init(rawValue: "/tmp/feedback.zip")))
         let messages = try stub.appServerMessages(forInvocation: 0)
+        #expect(messages.first { $0["method"] == "accountSession/add" }?["params"] == [:])
         #expect(messages.first { $0["method"] == "accountSession/list" }?["params"] == [:])
         #expect(messages.first { $0["method"] == "thread/sample" }?["params"] == ["expectedTurnId": "turn", "prompt": "sample", "threadId": "thread"])
         #expect(messages.first { $0["method"] == "account/gcp/setup" }?["params"] == ["projectId": "project"])

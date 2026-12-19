@@ -6,34 +6,33 @@ This repository ports the OpenAI Codex SDK work in [`openai/codex`](https://gith
 
 - Upstream repository: `openai/codex`
 - Vendored upstream checkout: `vendor/openai-codex`
-- Reviewed upstream release: [`rust-v0.177.3`](https://github.com/openai/codex/releases/tag/rust-v0.177.3)
-- Vendored upstream commit: `58a34cdec07973026e933ce8ee6d436df11d22b9`
-- Reviewed JSON-RPC basis commit SHA: `58a34cdec07973026e933ce8ee6d436df11d22b9`
-- Reviewed JSON-RPC basis commit URL: `https://github.com/openai/codex/commit/58a34cdec07973026e933ce8ee6d436df11d22b9`
-- Last reviewed date: `2026-12-12`
+- Reviewed upstream release: [`rust-v0.179.0`](https://github.com/openai/codex/releases/tag/rust-v0.179.0)
+- Vendored upstream commit: `def35dcf1e9d26e96d542cbe87d9db15d088cb6b`
+- Reviewed JSON-RPC basis commit SHA: `def35dcf1e9d26e96d542cbe87d9db15d088cb6b`
+- Reviewed JSON-RPC basis commit URL: `https://github.com/openai/codex/commit/def35dcf1e9d26e96d542cbe87d9db15d088cb6b`
+- Last reviewed date: `2026-12-19`
 
 The vendored submodule commit above identifies which upstream checkout is bundled in this repository. The current Swift runtime transport now follows the vendored Python `openai_codex` client and v2 app-server protocol, not the older `exec` transport.
 
-## Coverage Audit (2026-12-12)
+## Coverage Audit (2026-12-19)
 
-Basis: `rust-v0.177.3` at `58a34cdec07973026e933ce8ee6d436df11d22b9`,
+Basis: `rust-v0.179.0` at `def35dcf1e9d26e96d542cbe87d9db15d088cb6b`,
 verified against GitHub's latest stable release. The parity target remains focused
 raw app-server schema parity. The previous and current release tags diverge from
-`854e7238828cf732069befb2d16c47b8aae97521`. The previous tag has no unique
+`ec29bc224d01685e84c0886f2aa2b204bfa5db63`. The previous tag has no unique
 changes to the reviewed SDK and protocol paths.
 
-Reviewed Python generated v2 models, the notification registry and SDK fixtures,
-the TypeScript item shapes, the stable and standalone schema exports, and the
-Rust client, server and notification declarations. The handwritten Python client
-is unchanged. The Rust thread processor limits saved metadata to experimental
-summary history with a local store.
+Reviewed Python generated v2 models, the unchanged notification registry and handwritten client, TypeScript item and transport changes, stable and experimental schema exports, and Rust client, server and v2 declarations. The history exports now distinguish stable and experimental list row types.
 
 Generate the full inventory with `python3 Scripts/audit_app_server_surface.py`.
-It enumerates 197 client methods and 10 server methods. Source matches identify
+It enumerates 199 client methods and 10 server methods. Source matches identify
 review candidates. Carry unresolved gaps forward on each sync.
 
 | Reviewed feature | Status and evidence |
 | --- | --- |
+| 0.179.0 account sessions | Implemented experimental `accountSession/add` through typed raw and high-level methods, returning the pending browser authorization URL and login ID. Nil switch preference is omitted; explicit values are forwarded. The caller manages browser authorization. Refreshed account switching capability and workspace access metadata. |
+| 0.179.0 history and errors | Preserved `[Turn]` and experimental metadata through the renamed exported row type; generated new metadata record variants, optional history `itemsRevision` on list/resume and gateway spend-limit errors. Callers may compare revisions according to the upstream three-read rule; SDK does not cache pages automatically. |
+| Focused gap choice (0.179.0) | Account session addition: impact 7/10, effort 3/10, implemented with raw/high-level fixtures. Deferred image and output retrieval: impact 7/10, effort 6/10, requires coordinated experimental item/page reference models and retrieval RPCs. Isolated dynamic-only startup and search/sample stream lifecycle remain deferred. |
 | 0.177.3 turn metadata | Implemented optional typed metadata in flat `Turn` entries while retaining `ThreadTurnsListResponse.data: [Turn]`. Exposed experimental `thread/metadata/list` through the RPC client and `CodexThread.listTurnMetadata`. Use the cursor with the same turn scope and continue while a cursor is present, even if a page is empty. |
 | 0.177.3 generated models | Regenerated plan types, spend control units, provider-scoped rate-limit params, client turn IDs, dynamic tool metadata, legacy image paths, and partial sample notifications. Existing low-level sampling can send the generated stream flag. A sample stream wrapper and lifecycle coordination remain deferred. |
 | Focused gap choice (0.177.3) | Turn metadata paging: impact 8/10, effort 4/10, implemented with a wire fixture. Search streaming cancellation: impact 6/10, effort 7/10, requires separate request-ID and lifecycle work. Environment attachment, unique-directory creation, voice settings, and search MCP selection remain available via raw RPC. |
