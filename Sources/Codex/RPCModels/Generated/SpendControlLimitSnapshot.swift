@@ -7,6 +7,7 @@ public struct SpendControlLimitSnapshot: ObjectModel {
     public var limit: String
     public var remainingPercent: Int
     public var resetsAt: Int
+    public var unit: SpendControlUnit?
     public var used: String
     public var additionalFields: JSONObject
 
@@ -14,12 +15,14 @@ public struct SpendControlLimitSnapshot: ObjectModel {
         limit: String,
         remainingPercent: Int,
         resetsAt: Int,
+        unit: SpendControlUnit? = nil,
         used: String,
         additionalFields: JSONObject = [:]
     ) {
         self.limit = limit
         self.remainingPercent = remainingPercent
         self.resetsAt = resetsAt
+        self.unit = unit
         self.used = used
         self.additionalFields = additionalFields
     }
@@ -34,6 +37,7 @@ public struct SpendControlLimitSnapshot: ObjectModel {
         self.limit = payload.limit
         self.remainingPercent = payload.remainingPercent
         self.resetsAt = payload.resetsAt
+        self.unit = payload.unit
         self.used = payload.used
         self.additionalFields = object.filter { !Self.knownKeys.contains($0.key) }
     }
@@ -47,22 +51,25 @@ public struct SpendControlLimitSnapshot: ObjectModel {
             limit: limit,
             remainingPercent: remainingPercent,
             resetsAt: resetsAt,
+            unit: unit,
             used: used
         )
     }
 
-    private static let knownKeys: Set<String> = ["limit", "remainingPercent", "resetsAt", "used"]
+    private static let knownKeys: Set<String> = ["limit", "remainingPercent", "resetsAt", "unit", "used"]
 
     private struct Payload: Codable, Hashable, Sendable {
         var limit: String
         var remainingPercent: Int
         var resetsAt: Int
+        var unit: SpendControlUnit?
         var used: String
 
         enum CodingKeys: String, CodingKey {
             case limit
             case remainingPercent
             case resetsAt
+            case unit
             case used
         }
     }

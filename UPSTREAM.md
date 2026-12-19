@@ -6,36 +6,36 @@ This repository ports the OpenAI Codex SDK work in [`openai/codex`](https://gith
 
 - Upstream repository: `openai/codex`
 - Vendored upstream checkout: `vendor/openai-codex`
-- Reviewed upstream release: [`rust-v0.174.0`](https://github.com/openai/codex/releases/tag/rust-v0.174.0)
-- Vendored upstream commit: `2d42293d1d32079068f1e4ed8aa70fdbf146ec01`
-- Reviewed JSON-RPC basis commit SHA: `2d42293d1d32079068f1e4ed8aa70fdbf146ec01`
-- Reviewed JSON-RPC basis commit URL: `https://github.com/openai/codex/commit/2d42293d1d32079068f1e4ed8aa70fdbf146ec01`
-- Last reviewed date: `2026-12-05`
+- Reviewed upstream release: [`rust-v0.179.0`](https://github.com/openai/codex/releases/tag/rust-v0.179.0)
+- Vendored upstream commit: `def35dcf1e9d26e96d542cbe87d9db15d088cb6b`
+- Reviewed JSON-RPC basis commit SHA: `def35dcf1e9d26e96d542cbe87d9db15d088cb6b`
+- Reviewed JSON-RPC basis commit URL: `https://github.com/openai/codex/commit/def35dcf1e9d26e96d542cbe87d9db15d088cb6b`
+- Last reviewed date: `2026-12-19`
 
 The vendored submodule commit above identifies which upstream checkout is bundled in this repository. The current Swift runtime transport now follows the vendored Python `openai_codex` client and v2 app-server protocol, not the older `exec` transport.
 
-## Coverage Audit (2026-12-05)
+## Coverage Audit (2026-12-19)
 
-Basis: `rust-v0.174.0` at `2d42293d1d32079068f1e4ed8aa70fdbf146ec01`,
-verified against GitHub's latest stable release on 2026-12-05.
-Parity target remains focused raw app-server schema parity. The release tags
-diverge from `39c29c3bb620f91e84a3bb266bb496dfb697c101`. The prior tag carried
-experimental Daybreak propagation fields outside Swift’s typed surface. The new
-release includes those fields as well.
+Basis: `rust-v0.179.0` at `def35dcf1e9d26e96d542cbe87d9db15d088cb6b`,
+verified against GitHub's latest stable release. The parity target remains focused
+raw app-server schema parity. The previous and current release tags diverge from
+`ec29bc224d01685e84c0886f2aa2b204bfa5db63`. The previous tag has no unique
+changes to the reviewed SDK and protocol paths.
 
-Reviewed the generated Python v2 types, notification registry, Python RPC
-fixtures, Rust common and v2 declarations, stable and standalone JSON exports,
-and the TypeScript thread options delta. The handwritten Python client and
-notification registry are unchanged.
+Reviewed Python generated v2 models, the unchanged notification registry and handwritten client, TypeScript item and transport changes, stable and experimental schema exports, and Rust client, server and v2 declarations. The history exports now distinguish stable and experimental list row types.
 
-Generate the complete inventory with `python3 Scripts/audit_app_server_surface.py`.
-It currently enumerates 194 client methods and 10 server methods from stable JSON
-exports plus Rust wire declarations. Source matches indicate candidates for review,
-not implemented feature counts. Check the inventory on each sync and carry these
-unresolved gaps forward, even when upstream has not changed them.
+Generate the full inventory with `python3 Scripts/audit_app_server_surface.py`.
+It enumerates 199 client methods and 10 server methods. Source matches identify
+review candidates. Carry unresolved gaps forward on each sync.
 
 | Reviewed feature | Status and evidence |
 | --- | --- |
+| 0.179.0 account sessions | Implemented experimental `accountSession/add` through typed raw and high-level methods, returning the pending browser authorization URL and login ID. Nil switch preference is omitted; explicit values are forwarded. The caller manages browser authorization. Refreshed account switching capability and workspace access metadata. |
+| 0.179.0 history and errors | Preserved `[Turn]` and experimental metadata through the renamed exported row type; generated new metadata record variants, optional history `itemsRevision` on list/resume and gateway spend-limit errors. Callers may compare revisions according to the upstream three-read rule; SDK does not cache pages automatically. |
+| Focused gap choice (0.179.0) | Account session addition: impact 7/10, effort 3/10, implemented with raw/high-level fixtures. Deferred image and output retrieval: impact 7/10, effort 6/10, requires coordinated experimental item/page reference models and retrieval RPCs. Isolated dynamic-only startup and search/sample stream lifecycle remain deferred. |
+| 0.177.3 turn metadata | Implemented optional typed metadata in flat `Turn` entries while retaining `ThreadTurnsListResponse.data: [Turn]`. Exposed experimental `thread/metadata/list` through the RPC client and `CodexThread.listTurnMetadata`. Use the cursor with the same turn scope and continue while a cursor is present, even if a page is empty. |
+| 0.177.3 generated models | Regenerated plan types, spend control units, provider-scoped rate-limit params, client turn IDs, dynamic tool metadata, legacy image paths, and partial sample notifications. Existing low-level sampling can send the generated stream flag. A sample stream wrapper and lifecycle coordination remain deferred. |
+| Focused gap choice (0.177.3) | Turn metadata paging: impact 8/10, effort 4/10, implemented with a wire fixture. Search streaming cancellation: impact 6/10, effort 7/10, requires separate request-ID and lifecycle work. Environment attachment, unique-directory creation, voice settings, and search MCP selection remain available via raw RPC. |
 | 0.174.0 dynamic tool replies | Implemented advertised structured JSON and error replies through the existing typed server-request handlers. Existing content-item replies still work with older servers. The Swift reply model enforces one output key and requires `success: false` for errors, matching Rust deserialization. |
 | 0.174.0 generated models | Added image generation metadata, MCP startup duration and prompt wellbeing results. Existing notification and history APIs carry the new fields. |
 | Focused gap choice (0.174.0) | Dynamic tool reply compatibility and structured output: impact 8/10, effort 4/10, implemented and covered by wire fixtures. Search streaming cancellation: impact 6/10, effort 7/10, deferred pending request-ID and lifecycle design. Voice settings, guardian review, gateway OAuth, MCP connector filtering, saved side-chat deletion, and the TypeScript indexed web-search option remain outside this sync’s typed convenience APIs. |

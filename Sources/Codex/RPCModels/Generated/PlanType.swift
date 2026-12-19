@@ -15,6 +15,9 @@ public enum PlanType: RawJSONRepresentable {
     case selfServeBusinessUsageBased
     case business
     case ent26
+    case hcConsumption
+    case law
+    case finserv
     case enterpriseCbpAutomation
     case enterpriseCbpUsageBased
     case enterprise
@@ -40,6 +43,9 @@ public enum PlanType: RawJSONRepresentable {
         case "self_serve_business_usage_based": self = .selfServeBusinessUsageBased
         case "business": self = .business
         case "ent26": self = .ent26
+        case "hc_consumption": self = .hcConsumption
+        case "law": self = .law
+        case "finserv": self = .finserv
         case "enterprise_cbp_automation": self = .enterpriseCbpAutomation
         case "enterprise_cbp_usage_based": self = .enterpriseCbpUsageBased
         case "enterprise": self = .enterprise
@@ -71,6 +77,9 @@ public enum PlanType: RawJSONRepresentable {
         case .selfServeBusinessUsageBased: return "self_serve_business_usage_based"
         case .business: return "business"
         case .ent26: return "ent26"
+        case .hcConsumption: return "hc_consumption"
+        case .law: return "law"
+        case .finserv: return "finserv"
         case .enterpriseCbpAutomation: return "enterprise_cbp_automation"
         case .enterpriseCbpUsageBased: return "enterprise_cbp_usage_based"
         case .enterprise: return "enterprise"

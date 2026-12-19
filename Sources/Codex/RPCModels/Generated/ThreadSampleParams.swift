@@ -12,6 +12,7 @@ public struct ThreadSampleParams: ObjectModel {
     public var model: String?
     public var prompt: String
     public var responsesapiClientMetadata: [String: String]?
+    public var stream: Bool?
     public var threadId: String
     public var threadSource: ThreadSource?
     public var turnTrigger: String?
@@ -26,6 +27,7 @@ public struct ThreadSampleParams: ObjectModel {
         model: String? = nil,
         prompt: String,
         responsesapiClientMetadata: [String: String]? = nil,
+        stream: Bool? = nil,
         threadId: String,
         threadSource: ThreadSource? = nil,
         turnTrigger: String? = nil,
@@ -39,6 +41,7 @@ public struct ThreadSampleParams: ObjectModel {
         self.model = model
         self.prompt = prompt
         self.responsesapiClientMetadata = responsesapiClientMetadata
+        self.stream = stream
         self.threadId = threadId
         self.threadSource = threadSource
         self.turnTrigger = turnTrigger
@@ -60,6 +63,7 @@ public struct ThreadSampleParams: ObjectModel {
         self.model = payload.model
         self.prompt = payload.prompt
         self.responsesapiClientMetadata = payload.responsesapiClientMetadata
+        self.stream = payload.stream
         self.threadId = payload.threadId
         self.threadSource = payload.threadSource
         self.turnTrigger = payload.turnTrigger
@@ -80,13 +84,14 @@ public struct ThreadSampleParams: ObjectModel {
             model: model,
             prompt: prompt,
             responsesapiClientMetadata: responsesapiClientMetadata,
+            stream: stream,
             threadId: threadId,
             threadSource: threadSource,
             turnTrigger: turnTrigger
         )
     }
 
-    private static let knownKeys: Set<String> = ["allowInProgressTurn", "disableMcp", "effort", "expectedTurnId", "interruptOnCancel", "model", "prompt", "responsesapiClientMetadata", "threadId", "threadSource", "turnTrigger"]
+    private static let knownKeys: Set<String> = ["allowInProgressTurn", "disableMcp", "effort", "expectedTurnId", "interruptOnCancel", "model", "prompt", "responsesapiClientMetadata", "stream", "threadId", "threadSource", "turnTrigger"]
 
     private struct Payload: Codable, Hashable, Sendable {
         var allowInProgressTurn: Bool?
@@ -97,6 +102,7 @@ public struct ThreadSampleParams: ObjectModel {
         var model: String?
         var prompt: String
         var responsesapiClientMetadata: [String: String]?
+        var stream: Bool?
         var threadId: String
         var threadSource: ThreadSource?
         var turnTrigger: String?
@@ -110,6 +116,7 @@ public struct ThreadSampleParams: ObjectModel {
             case model
             case prompt
             case responsesapiClientMetadata
+            case stream
             case threadId
             case threadSource
             case turnTrigger

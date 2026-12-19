@@ -4,12 +4,12 @@
 import Foundation
 
 public struct ImageGenerationInputImage: ObjectModel {
-    public var path: AbsolutePathBuf
+    public var path: LegacyAppPathString
     public var sha256: String
     public var additionalFields: JSONObject
 
     public init(
-        path: AbsolutePathBuf,
+        path: LegacyAppPathString,
         sha256: String,
         additionalFields: JSONObject = [:]
     ) {
@@ -44,7 +44,7 @@ public struct ImageGenerationInputImage: ObjectModel {
     private static let knownKeys: Set<String> = ["path", "sha256"]
 
     private struct Payload: Codable, Hashable, Sendable {
-        var path: AbsolutePathBuf
+        var path: LegacyAppPathString
         var sha256: String
 
         enum CodingKeys: String, CodingKey {

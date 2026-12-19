@@ -5,20 +5,29 @@ import Foundation
 
 public struct AccountSessionWorkspace: ObjectModel {
     public var accountId: String
+    public var canAccessWithSession: Bool?
     public var imageUrl: String?
+    public var isDeactivated: Bool?
+    public var isFedrampCompliantWorkspace: Bool?
     public var kind: AccountSessionWorkspaceKind?
     public var name: String?
     public var additionalFields: JSONObject
 
     public init(
         accountId: String,
+        canAccessWithSession: Bool? = nil,
         imageUrl: String? = nil,
+        isDeactivated: Bool? = nil,
+        isFedrampCompliantWorkspace: Bool? = nil,
         kind: AccountSessionWorkspaceKind? = nil,
         name: String? = nil,
         additionalFields: JSONObject = [:]
     ) {
         self.accountId = accountId
+        self.canAccessWithSession = canAccessWithSession
         self.imageUrl = imageUrl
+        self.isDeactivated = isDeactivated
+        self.isFedrampCompliantWorkspace = isFedrampCompliantWorkspace
         self.kind = kind
         self.name = name
         self.additionalFields = additionalFields
@@ -32,7 +41,10 @@ public struct AccountSessionWorkspace: ObjectModel {
         let object = try decodeJSONObject(from: decoder, context: "AccountSessionWorkspace")
         let payload = try decodeJSONValue(Payload.self, from: .object(object))
         self.accountId = payload.accountId
+        self.canAccessWithSession = payload.canAccessWithSession
         self.imageUrl = payload.imageUrl
+        self.isDeactivated = payload.isDeactivated
+        self.isFedrampCompliantWorkspace = payload.isFedrampCompliantWorkspace
         self.kind = payload.kind
         self.name = payload.name
         self.additionalFields = object.filter { !Self.knownKeys.contains($0.key) }
@@ -45,23 +57,32 @@ public struct AccountSessionWorkspace: ObjectModel {
     private var payload: Payload {
         Payload(
             accountId: accountId,
+            canAccessWithSession: canAccessWithSession,
             imageUrl: imageUrl,
+            isDeactivated: isDeactivated,
+            isFedrampCompliantWorkspace: isFedrampCompliantWorkspace,
             kind: kind,
             name: name
         )
     }
 
-    private static let knownKeys: Set<String> = ["accountId", "imageUrl", "kind", "name"]
+    private static let knownKeys: Set<String> = ["accountId", "canAccessWithSession", "imageUrl", "isDeactivated", "isFedrampCompliantWorkspace", "kind", "name"]
 
     private struct Payload: Codable, Hashable, Sendable {
         var accountId: String
+        var canAccessWithSession: Bool?
         var imageUrl: String?
+        var isDeactivated: Bool?
+        var isFedrampCompliantWorkspace: Bool?
         var kind: AccountSessionWorkspaceKind?
         var name: String?
 
         enum CodingKeys: String, CodingKey {
             case accountId
+            case canAccessWithSession
             case imageUrl
+            case isDeactivated
+            case isFedrampCompliantWorkspace
             case kind
             case name
         }

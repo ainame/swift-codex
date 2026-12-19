@@ -8,6 +8,7 @@ public struct FunctionDynamicToolNamespaceTool: ObjectModel {
     public var description: String
     public var inputSchema: JSONValue
     public var name: String
+    public var outputSchema: JSONValue?
     public var type: FunctionDynamicToolNamespaceToolType
     public var additionalFields: JSONObject
 
@@ -16,6 +17,7 @@ public struct FunctionDynamicToolNamespaceTool: ObjectModel {
         description: String,
         inputSchema: JSONValue,
         name: String,
+        outputSchema: JSONValue? = nil,
         type: FunctionDynamicToolNamespaceToolType,
         additionalFields: JSONObject = [:]
     ) {
@@ -23,6 +25,7 @@ public struct FunctionDynamicToolNamespaceTool: ObjectModel {
         self.description = description
         self.inputSchema = inputSchema
         self.name = name
+        self.outputSchema = outputSchema
         self.type = type
         self.additionalFields = additionalFields
     }
@@ -38,6 +41,7 @@ public struct FunctionDynamicToolNamespaceTool: ObjectModel {
         self.description = payload.description
         self.inputSchema = payload.inputSchema
         self.name = payload.name
+        self.outputSchema = payload.outputSchema
         self.type = payload.type
         self.additionalFields = object.filter { !Self.knownKeys.contains($0.key) }
     }
@@ -52,17 +56,19 @@ public struct FunctionDynamicToolNamespaceTool: ObjectModel {
             description: description,
             inputSchema: inputSchema,
             name: name,
+            outputSchema: outputSchema,
             type: type
         )
     }
 
-    private static let knownKeys: Set<String> = ["deferLoading", "description", "inputSchema", "name", "type"]
+    private static let knownKeys: Set<String> = ["deferLoading", "description", "inputSchema", "name", "outputSchema", "type"]
 
     private struct Payload: Codable, Hashable, Sendable {
         var deferLoading: Bool?
         var description: String
         var inputSchema: JSONValue
         var name: String
+        var outputSchema: JSONValue?
         var type: FunctionDynamicToolNamespaceToolType
 
         enum CodingKeys: String, CodingKey {
@@ -70,6 +76,7 @@ public struct FunctionDynamicToolNamespaceTool: ObjectModel {
             case description
             case inputSchema
             case name
+            case outputSchema
             case type
         }
     }

@@ -10,6 +10,7 @@ public enum CodexErrorInfo: RawJSONRepresentable {
     case apiKeySpendLimitExceeded
     case projectSpendLimitExceeded
     case organizationSpendLimitExceeded
+    case gatewaySpendLimitExceeded
     case rateLimitExceeded
     case flexUnavailable
     case serverOverloaded
@@ -43,6 +44,7 @@ public enum CodexErrorInfo: RawJSONRepresentable {
             case "apiKeySpendLimitExceeded": self = .apiKeySpendLimitExceeded; return
             case "projectSpendLimitExceeded": self = .projectSpendLimitExceeded; return
             case "organizationSpendLimitExceeded": self = .organizationSpendLimitExceeded; return
+            case "gatewaySpendLimitExceeded": self = .gatewaySpendLimitExceeded; return
             case "rateLimitExceeded": self = .rateLimitExceeded; return
             case "flexUnavailable": self = .flexUnavailable; return
             case "serverOverloaded": self = .serverOverloaded; return
@@ -79,6 +81,7 @@ public enum CodexErrorInfo: RawJSONRepresentable {
         case .apiKeySpendLimitExceeded: try "apiKeySpendLimitExceeded".encode(to: encoder)
         case .projectSpendLimitExceeded: try "projectSpendLimitExceeded".encode(to: encoder)
         case .organizationSpendLimitExceeded: try "organizationSpendLimitExceeded".encode(to: encoder)
+        case .gatewaySpendLimitExceeded: try "gatewaySpendLimitExceeded".encode(to: encoder)
         case .rateLimitExceeded: try "rateLimitExceeded".encode(to: encoder)
         case .flexUnavailable: try "flexUnavailable".encode(to: encoder)
         case .serverOverloaded: try "serverOverloaded".encode(to: encoder)
@@ -113,6 +116,7 @@ public enum CodexErrorInfo: RawJSONRepresentable {
         case .apiKeySpendLimitExceeded: return .string("apiKeySpendLimitExceeded")
         case .projectSpendLimitExceeded: return .string("projectSpendLimitExceeded")
         case .organizationSpendLimitExceeded: return .string("organizationSpendLimitExceeded")
+        case .gatewaySpendLimitExceeded: return .string("gatewaySpendLimitExceeded")
         case .rateLimitExceeded: return .string("rateLimitExceeded")
         case .flexUnavailable: return .string("flexUnavailable")
         case .serverOverloaded: return .string("serverOverloaded")

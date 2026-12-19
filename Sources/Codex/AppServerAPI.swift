@@ -495,6 +495,15 @@ public actor CodexRPCClient {
         )
     }
 
+    /// Reads one metadata page. Requires the server's experimental API capability.
+    public func threadMetadataList(_ params: ThreadMetadataListParams) async throws -> ThreadMetadataListResponse {
+        try await request(
+            "thread/metadata/list",
+            params: encodeJSONObjectValue(params, context: "ThreadMetadataListParams"),
+            responseType: ThreadMetadataListResponse.self
+        )
+    }
+
     /// Setting output deferral flags requires the server's experimental API capability.
     public func threadItemsList(_ params: ThreadItemsListParams) async throws -> ThreadItemsListResponse {
         try await request(
@@ -1074,6 +1083,18 @@ public struct CodexThread: Sendable {
         ))
     }
 
+    /// Continues a saved metadata page. Keep the same turn scope when passing a cursor.
+    /// Requires the server's experimental API capability.
+    public func listTurnMetadata(
+        turnID: String? = nil,
+        cursor: String? = nil,
+        limit: Int? = nil
+    ) async throws -> ThreadMetadataListResponse {
+        try await client.threadMetadataList(.init(
+            cursor: cursor, limit: limit, threadId: id, turnId: turnID
+        ))
+    }
+
     /// Reads one page of stored items. An item anchor requires the ID of its visible turn.
     public func listItems(
         turnID: String? = nil,
@@ -1345,6 +1366,11 @@ extension CodexRPCClient {
         try await request("account/gcp/setup", params: encodeJSONObjectValue(params, context: "GcpSetupParams"), responseType: GcpSetupResponse.self)
     }
 
+    /// Starts an experimental browser authorization for an additional ChatGPT login.
+    public func accountSessionAdd(_ params: AccountSessionsAddParams = .init()) async throws -> AccountSessionsAddResponse {
+        try await request("accountSession/add", params: encodeJSONObjectValue(params, context: "AccountSessionsAddParams"), responseType: AccountSessionsAddResponse.self)
+    }
+
     public func accountSessionList(_ params: AccountSessionsListParams = .init()) async throws -> AccountSessionsResponse {
         try await request("accountSession/list", params: encodeJSONObjectValue(params, context: "AccountSessionsListParams"), responseType: AccountSessionsResponse.self)
     }
@@ -1361,6 +1387,11 @@ extension CodexRPCClient {
 extension Codex {
     public func gcpSetup(_ params: GcpSetupParams) async throws -> GcpSetupResponse {
         try await client.gcpSetup(params)
+    }
+
+    /// Returns the pending login ID and authorization URL for the caller to open.
+    public func addAccountSession(_ params: AccountSessionsAddParams = .init()) async throws -> AccountSessionsAddResponse {
+        try await client.accountSessionAdd(params)
     }
 
     public func accountSessions(_ params: AccountSessionsListParams = .init()) async throws -> AccountSessionsResponse {

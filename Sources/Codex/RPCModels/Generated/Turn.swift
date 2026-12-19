@@ -4,6 +4,7 @@
 import Foundation
 
 public struct Turn: ObjectModel {
+    public var clientTurnId: String?
     public var completedAt: Int?
     public var durationMs: Int?
     public var error: TurnError?
@@ -13,9 +14,11 @@ public struct Turn: ObjectModel {
     public var rootTurnId: String?
     public var startedAt: Int?
     public var status: TurnStatus
+    public var metadata: ThreadTurnMetadataPage?
     public var additionalFields: JSONObject
 
     public init(
+        clientTurnId: String? = nil,
         completedAt: Int? = nil,
         durationMs: Int? = nil,
         error: TurnError? = nil,
@@ -25,8 +28,10 @@ public struct Turn: ObjectModel {
         rootTurnId: String? = nil,
         startedAt: Int? = nil,
         status: TurnStatus,
+        metadata: ThreadTurnMetadataPage? = nil,
         additionalFields: JSONObject = [:]
     ) {
+        self.clientTurnId = clientTurnId
         self.completedAt = completedAt
         self.durationMs = durationMs
         self.error = error
@@ -36,6 +41,7 @@ public struct Turn: ObjectModel {
         self.rootTurnId = rootTurnId
         self.startedAt = startedAt
         self.status = status
+        self.metadata = metadata
         self.additionalFields = additionalFields
     }
 
@@ -46,6 +52,7 @@ public struct Turn: ObjectModel {
     public init(from decoder: any Decoder) throws {
         let object = try decodeJSONObject(from: decoder, context: "Turn")
         let payload = try decodeJSONValue(Payload.self, from: .object(object))
+        self.clientTurnId = payload.clientTurnId
         self.completedAt = payload.completedAt
         self.durationMs = payload.durationMs
         self.error = payload.error
@@ -55,6 +62,7 @@ public struct Turn: ObjectModel {
         self.rootTurnId = payload.rootTurnId
         self.startedAt = payload.startedAt
         self.status = payload.status
+        self.metadata = payload.metadata
         self.additionalFields = object.filter { !Self.knownKeys.contains($0.key) }
     }
 
@@ -64,6 +72,7 @@ public struct Turn: ObjectModel {
 
     private var payload: Payload {
         Payload(
+            clientTurnId: clientTurnId,
             completedAt: completedAt,
             durationMs: durationMs,
             error: error,
@@ -72,13 +81,15 @@ public struct Turn: ObjectModel {
             itemsView: itemsView,
             rootTurnId: rootTurnId,
             startedAt: startedAt,
-            status: status
+            status: status,
+            metadata: metadata
         )
     }
 
-    private static let knownKeys: Set<String> = ["completedAt", "durationMs", "error", "id", "items", "itemsView", "rootTurnId", "startedAt", "status"]
+    private static let knownKeys: Set<String> = ["clientTurnId", "completedAt", "durationMs", "error", "id", "items", "itemsView", "rootTurnId", "startedAt", "status", "metadata"]
 
     private struct Payload: Codable, Hashable, Sendable {
+        var clientTurnId: String?
         var completedAt: Int?
         var durationMs: Int?
         var error: TurnError?
@@ -88,8 +99,10 @@ public struct Turn: ObjectModel {
         var rootTurnId: String?
         var startedAt: Int?
         var status: TurnStatus
+        var metadata: ThreadTurnMetadataPage?
 
         enum CodingKeys: String, CodingKey {
+            case clientTurnId
             case completedAt
             case durationMs
             case error
@@ -99,6 +112,7 @@ public struct Turn: ObjectModel {
             case rootTurnId
             case startedAt
             case status
+            case metadata
         }
     }
 }
